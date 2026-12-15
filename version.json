@@ -1,7 +1,7 @@
 {
-    "version":  "2026.12.16.0036",
+    "version":  "2026.12.16.0050",
     "file":  "index.html",
-    "sha256":  "8bdf9233a5acb5bb61840a173c053149385e6a99330791df03bd7dcd5da61a42",
-    "notes":  "B1 okunuslari, metni tamamla, ev kiralama ve resmi daire diyaloglari, klavye kisayollari",
+    "sha256":  "4c59b6823300399adf03966d4a807928bcc8fa5d9581d350db9416f0ca87d035",
+    "notes":  "Metni tamamla ve diyalog duzeltmeleri",
     "date":  "2026-12-16"
 }

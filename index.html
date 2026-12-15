@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1a44b8">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<meta name="app-version" content="2026.12.16.0036">
+<meta name="app-version" content="2026.12.16.0050">
 <title>Portekizce Yol Haritası</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1886,6 +1886,7 @@ Zamanlar: şimdiki/geniş zaman, geçmiş zaman (pretérito perfeito), gelecek (
 10 satır olsun, karakter başlasın ve sırayla konuşsunlar. Öğrencinin her satırı için, A2 öğrencisinin yapabileceği tipik hatalar içeren (yanlış zaman, ser/estar karışıklığı, çekimsiz fiil) 2 yanlış seçenek yaz; yanlışlar doğrudan açıkça farklı olsun.
 Yalnızca JSON döndür: {"baslik":"kısa Türkçe başlık","karakter":"Portekizce ad (Sr./Sra./Dona ile olabilir)","cinsiyet":"erkek"|"kadın","rol":"Türkçe rolü","yer":"Türkçe kısa yer","satirlar":[{"kim":"karakter"|"ogrenci","pt":"Portekizce","tr":"Türkçe çevirisi","zaman":"Şimdiki / geniş zaman|Geçmiş zaman|Gelecek (ir + mastar)|Nazik rica|Há: var / yok","yanlis":["...","..."]}]}`;
  try{const v=await sm.json(prompt,{modelTier:"default"});
+  if(dgKey()!==k)return; /* beklerken konu değiştiyse eski konunun diyaloğunu açma */
   const ls=(v&&Array.isArray(v.satirlar)?v.satirlar:[]).filter(x=>x&&typeof x.pt==="string"&&typeof x.tr==="string").slice(0,14).map(x=>{const u=x.kim==="ogrenci";return {w:u?1:0,pt:x.pt,tr:x.tr,tg:typeof x.zaman==="string"?x.zaman:"",bad:u&&Array.isArray(x.yanlis)?x.yanlis.filter(y=>typeof y==="string"&&y&&y!==x.pt).slice(0,2):[]}});
   ls.forEach(l=>{if(l.w&&l.bad.length<2){const o=ls.filter(z=>z.w&&z!==l).map(z=>z.pt);l.bad=l.bad.concat(shuf(o)).slice(0,2)}});
   if(ls.length<6||!ls.some(l=>l.w))throw new Error("bad");
@@ -1897,7 +1898,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,input");i
   const ok=b.opts[+t.dataset.dgb]===b.core;b.done=true;b.ok=ok;if(ok)dgS.sc++;else dgS.miss[dgS.i]=1;if(b.id){rec(b.id,ok);save()}if(ok)setTimeout(()=>addXP(2),0);
   const all=!l.bl.some(x=>!x.done);if(all)say(l.pt);renderDG();const nx=$("dgnext")||$("dg").querySelector("[data-dgb]");if(nx)nx.focus();if(all&&!lb.mode)renderLab();return}
  if(t.id==="dgnext"&&dgS){const l=dgS.d.lines[dgS.i];if(l&&l.bl.some(x=>!x.done))return;dgS.i++;dgAdv();renderDG();return}
- if(t.dataset.dgs!==undefined){dgSel=t.dataset.dgs;dgS=null;dgGen=null;renderDG();$("dg").querySelector(`[data-dgs="${dgSel}"]`)?.focus();return}
+ if(t.dataset.dgs!==undefined){if(t.dataset.dgs===dgSel)return;dgSel=t.dataset.dgs;dgS=null;dgGen=null;renderDG();$("dg").querySelector(`[data-dgs="${dgSel}"]`)?.focus();return}
  if(t.dataset.dgm&&dgS){dgS.mode=t.dataset.dgm;renderDG();return}
  if(t.id==="dgtr"){st.dgT=t.checked?1:0;save();renderDG();return}
  if(t.id==="dgagain"&&dgS){dgStart(dgS.d);return}
@@ -2132,10 +2133,12 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-hkq],[data
 /* metni tamamla: hikâye kelimelerinin metindeki yerleri boş bırakılır, sırayla dört seçenekten doldurulur */
 const hkC=HKY.map(()=>null);
 const hkBl=h=>{const B=[],hit=(p,x,a,e)=>B.some(b=>b.p===p&&b.x===x&&a<b.e&&e>b.a);
- for(const w of h.w){let ok=false;for(const v of w[0].split(" / ")){const f=v.replace(/^(o|a|os|as|um|uma) /i,"").trim(),r=new RegExp("(^|[^\\p{L}-])("+f.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(?![\\p{L}-])","iu");
-  h.s.forEach((s,p)=>s.forEach((y,x)=>{if(ok)return;const m=r.exec(y[0]);if(!m)return;const a=m.index+m[1].length,e=a+m[2].length;if(hit(p,x,a,e))return;ok=true;B.push({p,x,a,e,w:m[2],pt:w[0],j:null})}));if(ok)break}}
+ const len=w=>Math.max(...w[0].split(" / ").map(v=>v.length)); /* uzun ifade önce: "dinheiro", "dinheiro vivo"nun yerini kapmasın */
+ for(const w of [...h.w].sort((a,b)=>len(b)-len(a))){let ok=false;for(const v of w[0].split(" / ")){const f=v.replace(/^(o|a|os|as|um|uma) /i,"").trim(),r=new RegExp("(^|[^\\p{L}-])("+f.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(?![\\p{L}-])","iu");
+  h.s.forEach((s,p)=>s.forEach((y,x)=>{if(ok)return;const m=r.exec(y[0]);if(!m)return;const a=m.index+m[1].length,e=a+m[2].length;if(hit(p,x,a,e))return;ok=true;B.push({p,x,a,e,w:m[2],f,pt:w[0],j:null})}));if(ok)break}}
  B.sort((a,b)=>a.p-b.p||a.x-b.x||a.a-b.a);const low=s=>s.toLocaleLowerCase("pt");
- for(const b of B){const o=[];for(const z of shuf(B))if(o.length<3&&low(z.w)!==low(b.w)&&!o.some(y=>low(y)===low(z.w)))o.push(z.w);b.o=shuf([b.w,...o])}
+ /* seçeneklerin baş harfi boşluktakiyle aynı düzende olsun: cümle başındaki büyük harf cevabı ele vermesin */
+ for(const b of B){const o=[],up=b.w[0]!==b.f[0],fm=z=>up?z.f[0].toLocaleUpperCase("pt")+z.f.slice(1):z.f;for(const z of shuf(B))if(o.length<3&&low(z.w)!==low(b.w)&&!o.some(y=>low(y)===low(z.w)))o.push(fm(z));b.o=shuf([b.w,...o])}
  return B};
 const hkCz=i=>{const B=hkC[i],at=B.findIndex(b=>b.j===null),n=B.length,ok=B.filter(b=>b.j!==null&&b.o[b.j]===b.w).length;
  return `<p class="foot">Boşluğa gelecek kelimeyi seçin. ${at<0?"":`Boşluk ${at+1} / ${n}`}</p>`+HKY[i].s.map((s,p)=>`<div class="hkp">${s.map((y,x)=>{const bs=B.filter(b=>b.p===p&&b.x===x);let t="",k=0;for(const b of bs){const q=B.indexOf(b);t+=esc(y[0].slice(k,b.a))+(b.j===null?`<span class="blk${q===at?" on":""}" aria-label="boşluk">&nbsp;</span>`:`<span class="blk ${b.o[b.j]===b.w?"ok":"no"}">${esc(b.w)}</span>`);k=b.e}t+=esc(y[0].slice(k));const cur=at>=0&&bs.includes(B[at]);
