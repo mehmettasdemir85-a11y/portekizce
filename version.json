@@ -1,7 +1,7 @@
 {
-    "version":  "2026.12.15.2258",
+    "version":  "2026.12.15.2317",
     "file":  "index.html",
-    "sha256":  "11c907dabe53c894ee616eeaf239ff6728b4b1c2de96accfac559ee8a4e99d08",
-    "notes":  "Yeni: Dinleyerek alistirma (dinle ve sec); simdiki zaman ve duzeltmeler",
+    "sha256":  "05304872c4279c864a44225201fabd6a91d77c473e45afc415ea05686430df12",
+    "notes":  "Ilerlemeyi sifirlarken onay; yedek geri yukleme guvenligi; daha dogal cumleler",
     "date":  "2026-12-15"
 }
