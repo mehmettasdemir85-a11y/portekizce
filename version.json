@@ -1,7 +1,7 @@
 {
-    "version":  "2026.12.16.0001",
+    "version":  "2026.12.16.0023",
     "file":  "index.html",
-    "sha256":  "f25068a1fb44bd270faee58ed31519b60cce3bd02107d587ca15a6a991deaa72",
-    "notes":  "Aranabilir sozluk ve 7 kisa hikaye",
+    "sha256":  "254d2cefaec00a0f3fb0f11dafdc7244ff2edad5642f90d2a17047d0b8250f2c",
+    "notes":  "Hikaye sorulari, sozlukten calisma listesine ekleme, karisik tekrar, yavas okuma, A2 okunuslari",
     "date":  "2026-12-16"
 }
