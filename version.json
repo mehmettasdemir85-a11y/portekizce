@@ -1,7 +1,7 @@
 {
-    "version":  "2026.12.16.0023",
+    "version":  "2026.12.16.0036",
     "file":  "index.html",
-    "sha256":  "254d2cefaec00a0f3fb0f11dafdc7244ff2edad5642f90d2a17047d0b8250f2c",
-    "notes":  "Hikaye sorulari, sozlukten calisma listesine ekleme, karisik tekrar, yavas okuma, A2 okunuslari",
+    "sha256":  "8bdf9233a5acb5bb61840a173c053149385e6a99330791df03bd7dcd5da61a42",
+    "notes":  "B1 okunuslari, metni tamamla, ev kiralama ve resmi daire diyaloglari, klavye kisayollari",
     "date":  "2026-12-16"
 }
