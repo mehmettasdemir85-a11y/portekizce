@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1a44b8">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<meta name="app-version" content="2026.12.15.2340">
+<meta name="app-version" content="2026.12.16.0001">
 <title>Portekizce Yol Haritası</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -539,6 +539,9 @@ footer.band{padding-bottom:calc(clamp(24px,4vw,56px) + var(--sb))}
 .nav a.av svg{width:26px;height:26px}body[data-v=home] .nav a.av{margin-left:auto}
 .nav a.av[aria-current=page]{border-color:var(--co)}
 @media(max-width:720px){.nav ul{flex:1 1 auto}.nav .wrap{gap:10px}}
+.hkh{margin:28px 0 0;font:700 20px var(--fd)}.hk{margin-top:12px}.hk summary small{display:block;font:500 14px var(--ft);color:var(--mute)}
+.hkp{margin-top:16px;display:grid;gap:12px}.hks{display:flex;gap:12px;align-items:flex-start}.hks .say{flex:none}.hks p{margin:0}.hks .pt{font-size:18px;line-height:1.45}.hkt{color:var(--mute);margin-top:3px!important}.szl{display:block;margin:10px 0 6px;font-weight:600}#szq{width:100%;max-width:520px;min-height:48px;font:17px var(--ft);padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}#szq:focus-visible{outline:3px solid var(--yel)}
+.szv{margin-top:14px}.szv .szn{display:block;margin-top:2px}.szv .vf{padding:2px 0;min-height:32px;font-size:15px}.hkn{margin:0;padding-left:20px;display:grid;gap:6px;line-height:1.5}.hk h4{margin:22px 0 10px;font:700 17px var(--fd)}
 /* uzun basınca düğme yazısı seçilmesin; ders ve çeviri metinleri kopyalanabilir kalsın */
 button,.btn,.nav,.hc,.tile,.card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 </style>
@@ -566,7 +569,7 @@ button,.btn,.nav,.hc,.tile,.card{-webkit-user-select:none;user-select:none;-webk
  <a class="hc" href="#unite"><b>Üniteler</b><span>Kelime, alıştırma, dilbilgisi</span></a>
  <a class="hc" href="#labs"><b>Testler</b><span>Günlük çalışma ve gelişim</span></a>
  <a class="hc" href="#diyalog"><b>Diyalog</b><span>Karşılıklı konuşma</span></a>
- <a class="hc" href="#ceviri"><b>Çeviri</b><span>Türkçe ↔ Portekizce</span></a>
+ <a class="hc" href="#ceviri"><b>Çeviri ve sözlük</b><span>Arama, konular, hikâyeler</span></a>
  <a class="hc" href="#telaffuz"><b>Telaffuz ve plan</b><span>Sesler, haftalık plan</span></a>
  <a class="hc" href="#profil"><b>Profil</b><span>Seviye, ilerleme, yedek</span></a>
 </div><div class="wrap" id="bkCard"></div><div class="wrap" id="iosCard"></div></nav>
@@ -610,6 +613,8 @@ button,.btn,.nav,.hc,.tile,.card{-webkit-user-select:none;user-select:none;-webk
    <p class="foot" id="trmsg" role="status"></p>
    <div id="trkw"></div>
   </div>
+  <div id="szk"></div>
+  <div id="hky"></div>
  </div></section>
 
  <section class="band alt" id="telaffuz"><div class="wrap two">
@@ -1845,12 +1850,216 @@ let SMP,trDir="auto",trLast=null,trCtl=null;
 const trMsg=(t,err)=>{const m=$("trmsg");m.textContent=t||"";m.className="foot"+(err?" err":"")};
 const getS=async()=>{if(SMP!==undefined&&SMP!==null)return SMP;try{SMP=window.claude&&window.claude.use?await window.claude.use("sample"):null}catch(e){SMP=null}return SMP};
 /* programın kendi sözlüğü: ünite, meslek, seviye kelimeleri, kalıplar, diyaloglar ve üretilen cümleler (internetsiz çalışır) */
-const TXW="eu=ben;tu=sen;ele=o (erkek);ela=o (kadın);nós=biz;eles=onlar;elas=onlar;e=ve;ou=veya;mas=ama;com=ile;sem=-sız, olmadan;para=için;de=-in, -den;em=-de, içinde;que=ki, ne;quem=kim;onde=nerede;quando=ne zaman;como=nasıl;porque=çünkü;porquê=neden;quanto=ne kadar;qual=hangi;aqui=burada;ali=orada;este=bu;esta=bu;isto=bu;isso=şu;o meu=benim;a minha=benim;tudo=her şey;nada=hiçbir şey;também=de, ayrıca;bem=iyi;mal=kötü;é=-dır;está=-dır (şu an);sou=-im;estou=-im (şu an);tenho=sahibim, var;tem=sahip, var;há=var;não há=yok;quero=istiyorum;queria=istiyorum (nazik);preciso de=ihtiyacım var;gosto de=severim;vou=gidiyorum;obrigado=teşekkür ederim;muito obrigado=çok teşekkürler;obrigada=teşekkür ederim;muito obrigada=çok teşekkürler;tudo bem=her şey yolunda;como estás=nasılsın;está bem=tamam;com certeza=elbette;parabéns=tebrikler;feliz aniversário=doğum günün kutlu olsun;bom fim de semana=iyi hafta sonları;boa viagem=iyi yolculuklar;bom apetite=afiyet olsun;boa sorte=iyi şanslar;as melhoras=geçmiş olsun;feliz Natal=mutlu Noeller;até já=birazdan görüşürüz;até amanhã=yarın görüşürüz;bem-vindo=hoş geldiniz;não faz mal=önemli değil;não sei=bilmiyorum;não falo português=Portekizce bilmiyorum";
-const ptN=s=>s.toLocaleLowerCase("pt").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\([^)]*\)/g,"").replace(/[.,!?;:…“”"«»]/g," ").replace(/\s+/g," ").trim();
-const tkN=s=>trA(s.replace(/[;:…“”"«»]/g," "));
+const TXW="a conta=hesap;eu=ben;tu=sen;ele=o (erkek);ela=o (kadın);nós=biz;eles=onlar;elas=onlar;e=ve;ou=veya;mas=ama;com=ile;sem=-sız, olmadan;para=için;de=-in, -den;em=-de, içinde;que=ki, ne;quem=kim;onde=nerede;quando=ne zaman;como=nasıl;porque=çünkü;porquê=neden;quanto=ne kadar;qual=hangi;aqui=burada;ali=orada;este=bu;esta=bu;isto=bu;isso=şu;o meu=benim;a minha=benim;tudo=her şey;nada=hiçbir şey;também=de, ayrıca;bem=iyi;mal=kötü;é=-dır;está=-dır (şu an);sou=-im;estou=-im (şu an);tenho=sahibim, var;tem=sahip, var;há=var;não há=yok;quero=istiyorum;queria=istiyorum (nazik);preciso de=ihtiyacım var;gosto de=severim;vou=gidiyorum;obrigado=teşekkür ederim;muito obrigado=çok teşekkürler;obrigada=teşekkür ederim;muito obrigada=çok teşekkürler;tudo bem=her şey yolunda;como estás=nasılsın;está bem=tamam;com certeza=elbette;parabéns=tebrikler;feliz aniversário=doğum günün kutlu olsun;bom fim de semana=iyi hafta sonları;boa viagem=iyi yolculuklar;bom apetite=afiyet olsun;boa sorte=iyi şanslar;as melhoras=geçmiş olsun;feliz Natal=mutlu Noeller;até já=birazdan görüşürüz;até amanhã=yarın görüşürüz;bem-vindo=hoş geldiniz;não faz mal=önemli değil;não sei=bilmiyorum;não falo português=Portekizce bilmiyorum";
+const noD=s=>s.replace(/(^|\s)[—–-]+(?=\s|$)/g," "),ptN=s=>noD(s).toLocaleLowerCase("pt").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\([^)]*\)/g,"").replace(/[.,!?;:…“”"«»]/g," ").replace(/\s+/g," ").trim();
+const tkN=s=>trA(noD(s).replace(/[;:…“”"«»]/g," "));
+/* konulara göre sözlük. Satır: pt|tr|okunuş|not|örnek cümle|örneğin türkçesi */
+const SZT=[["Selamlaşma ve günlük sözler",`olá|merhaba|oLA
+bom dia|günaydın, iyi günler|bon Dİa|Öğle yemeğine kadar kullanılır.
+boa tarde|iyi günler, tünaydın|BOa TARD|Öğleden (yaklaşık 12.30) hava kararana kadar kullanılır.
+boa noite|iyi akşamlar, iyi geceler|BOa NOYT
+adeus|hoşça kal|aDEuş|Portekiz'de günlük vedalaşmada da kullanılır.
+até já|az sonra görüşürüz|aTE ja
+até logo|sonra görüşürüz|aTE LOgu
+se faz favor|lütfen|sı faş faVOR|Portekiz'e özgü, nazik ve çok yaygın.|Um café, se faz favor.|Bir kahve, lütfen.
+por favor|lütfen|pur faVOR
+obrigado / obrigada|teşekkür ederim|obriGAdu / obriGAda|Konuşan erkekse obrigado, kadınsa obrigada.
+com licença|müsaadenizle|kon liSENsa|Birinin önünden geçerken.
+peço desculpa|özür dilerim|PEsu dışKULpa|Hata yaptığınızda.
+está tudo bem?|her şey yolunda mı?|ışTA TUdu bayn
+como estás?|nasılsın?|KOmu ışTAŞ|Samimi (tu).
+como está?|nasılsınız?|KOmu ışTA|Resmî.
+pois|evet, öyle|poyş|Karşıdakini onaylarken en sık duyulan söz.
+pois é|aynen, haklısın|poyz e
+fixe|harika, süper|fiş|Günlük dil. Brezilya'da legal denir.|Que fixe!|Ne güzel!
+giro / gira|sevimli, hoş|Jİru / Jİra|İnsan, giysi ve mekân için.
+despachar-se|acele etmek|dışpaŞAR-sı||Despacha-te!|Acele et!`],
+["Resmî daireler ve belgeler",`o NIF|vergi numarası|u nif|Banka, fatura, kira ve iş için ilk gereken numara.
+o NISS|sosyal güvenlik numarası|u nis
+a autorização de residência|oturma izni|a auturizaSAUN dı hıziDENsya|AIMA verir.
+o cartão de cidadão|Portekiz kimlik kartı|u karTAUN dı sidaDAUN|Portekiz vatandaşlarının kimliği.
+a Junta de Freguesia|mahalle idaresi|a JUNta dı fregıZİa|Atestado de residência gibi belgeler buradan alınır.
+as Finanças|vergi dairesi|aş fiNANsaş|Resmî adı Autoridade Tributária.
+a senha|sıra numarası, şifre|a SAnya|İnternet şifresine a palavra-passe de denir.
+o requerimento|dilekçe, resmî başvuru|u hıkıriMENtu
+o comprovativo|kanıt belgesi, dekont|u kompruvaTİvu|Comprovativo de morada = adres belgesi. Brezilya'da comprovante.
+assinar|imzalamak|asiNAR||Onde é que assino?|Nereyi imzalıyorum?
+rubricar|paraflamak|hubriKAR|Sözleşmenin her sayfasına kısa imza atmak.`],
+["Ev ve kira",`arrendar|ev kiralamak|ahenDAR|Ev ve dükkân için arrendar, araç ve eşya için alugar.
+o arrendamento|ev kiralama|u ahendaMENtu
+o senhorio|ev sahibi|u sınyuRİu
+o inquilino|kiracı|u inkiLİnu
+a caução|depozito, güvence bedeli|a kauSAUN
+o T0|stüdyo daire|u te ZEru|T'den sonraki sayı yatak odası sayısıdır, salon sayılmaz.
+o T1|1+1 daire|u te UN
+o T2|2+1 daire|u te DOYŞ
+o T3|3+1 daire|u te TREŞ
+o rés-do-chão|zemin kat, giriş katı|u hej du ŞAUN|Adreste R/C yazılır. Brezilya'da térreo.
+o prédio|apartman, bina|u PREdyu
+o condomínio|apartman yönetimi|u konduMİniu|Despesas de condomínio = aidat.
+a casa de banho|banyo, tuvalet|a KAza dı BAnyu|Brezilya'da banheiro.|Onde é a casa de banho?|Tuvalet nerede?
+o lava-loiça|mutfak lavabosu, evye|u LAva LOYsa|Brezilya'da pia.
+o frigorífico|buzdolabı|u friguRİfiku|Brezilya'da geladeira.
+o estendal|çamaşır askılığı, çamaşır kurutmalığı|u ıştenDAL
+a persiana|panjur|a pırsiAna
+o estore|stor, jaluzi|u ışTOR`],
+["Ulaşım ve trafik",`o comboio|tren|u komBOyu|Brezilya'da trem.
+o autocarro|otobüs|u autoKAhu|Brezilya'da ônibus.
+o elétrico|tramvay|u iLEtriku
+apanhar o autocarro|otobüse binmek, otobüse yetişmek|apaNYAR u autoKAhu|Brezilya'da pegar o ônibus.
+a paragem|durak|a paRAjayn|Brezilya'da ponto de ônibus.
+a carta de condução|ehliyet, sürücü belgesi|a KARta dı konduSAUN
+conduzir|araba sürmek|konduZİR|Brezilya'da dirigir.
+a autoestrada|otoyol|a autoşTRAda|Çoğu ücretlidir; Via Verde otomatik geçiş sistemidir.
+a portagem|otoyol gişesi, geçiş ücreti|a purTAjayn|Brezilya'da pedágio.
+a rotunda|dönel kavşak|a huTUNda
+o passeio|kaldırım, gezinti|u paSEYu
+a passadeira|yaya geçidi|a pasaDEYra|Brezilya'da faixa de pedestres.
+o gasóleo|motorin, dizel|u gaZOliu|Yakıt alırken gasolina ile karıştırmayın.
+a gasolina|benzin|a gazuLİna`],
+["Yeme içme ve market",`o pequeno-almoço|kahvaltı|u pıKEnu alMOsu|Brezilya'da café da manhã.
+o almoço|öğle yemeği|u alMOsu
+o jantar|akşam yemeği|u janTAR
+uma bica|espresso|Uma Bİka|Özellikle Lizbon'da.
+um café|kahve, espresso|un kaFE|Um café derseniz espresso gelir.
+um galão|bardakta bol sütlü kahve|un gaLAUN
+uma meia de leite|fincanda yarı sütlü kahve|Uma MEYa dı LEYT
+uma imperial|küçük fıçı bira|Uma impıriAL|Lizbon ve güneyde; 20 cl.
+um fino|küçük fıçı bira|un Fİnu|Porto ve kuzeyde.
+o talho|kasap|u TALyu
+a peixaria|balıkçı dükkânı|a peyşaRİa
+o sumo|meyve suyu|u SUmu|Brezilya'da suco.|Um sumo de laranja natural.|Taze sıkılmış bir portakal suyu.
+o gelado|dondurma|u jıLAdu|Brezilya'da sorvete.
+a ementa|menü, yemek listesi|a iMENta|Brezilya'da cardápio.
+a conta|hesap|a KONta||A conta, se faz favor.|Hesap, lütfen.
+o talão|fiş, kasa fişi|u taLAUN`],
+["Banka, para ve alışveriş",`o multibanco|bankamatik, kartla ödeme|u multiBANku
+levantar dinheiro|para çekmek|lıvanTAR diNYEYru||Onde posso levantar dinheiro?|Nereden para çekebilirim?
+a conta à ordem|vadesiz hesap|a KONta a ORdayn
+a conta poupança|birikim hesabı|a KONta poPANsa
+o ordenado|maaş, aylık|u ordıNAdu|Günlük dilde.
+o vencimento|maaş|u vensiMENtu|Resmî belgelerde.
+o dinheiro vivo|nakit para|u diNYEYru Vİvu
+o troco|para üstü|u TROku
+os trocos|bozuk para|uş TROkuş||Tem troco de vinte euros?|Yirmi euroyu bozabilir misiniz?
+o saco|poşet, torba|u SAku||Quer saco?|Poşet ister misiniz?
+a montra|vitrin|a MONtra|Brezilya'da vitrine.
+os saldos|indirim dönemi, sezon sonu indirimi|uş SALduş`],
+["Sağlık ve eczane",`o centro de saúde|sağlık ocağı|u SENtru dı saUD
+as urgências|acil servis|az urJENsyaş||Tenho de ir às urgências.|Acile gitmem gerekiyor.
+o médico de família|aile hekimi|u MEdiku dı faMİlya
+a consulta|muayene, doktor randevusu|a konSULta||Queria marcar uma consulta.|Randevu almak istiyorum.
+a receita médica|reçete|a hıSEYta MEdika|Çoğu zaman SMS ya da e-postayla kod olarak gelir.
+estar constipado|nezle olmak|ışTAR konştiPAdu|Kabız olmak değil!
+a constipação|soğuk algınlığı, nezle|a konştipaSAUN
+a gripe|grip|a GRİP
+a prisão de ventre|kabızlık|a priZAUN dı VENTR
+o comprimido|hap, tablet|u kompriMİdu
+a pastilha|pastil|a paşTİLya
+as análises|tahliller|az aNAlizış|Kan ve idrar tahlilleri.|Tenho de fazer análises.|Tahlil yaptırmam gerekiyor.`],
+["İş, okul ve teknoloji",`o ecrã|ekran|u eKRAN|Brezilya'da tela.
+o telemóvel|cep telefonu|u teleMOvel|Brezilya'da celular.
+o portátil|dizüstü bilgisayar|u purTAtil|Brezilya'da notebook.
+o rato|fare|u HAtu
+o teclado|klavye|u teKLAdu
+descarregar|indirmek (dosya)|dışkahıGAR|Brezilya'da baixar.
+transferir|aktarmak, havale etmek|tranşfıRİR|Dosya indirmek için de kullanılır.
+a ficha|elektrik fişi|a Fİşa
+a tomada|priz|a tuMAda
+o currículo|özgeçmiş|u kuHİkulu
+o contrato de trabalho|iş sözleşmesi|u konTRAtu dı traBALyu
+o contrato sem termo|süresiz sözleşme|u konTRAtu sayn TERmu
+o contrato a termo certo|süreli sözleşme|u konTRAtu a TERmu SERtu
+as férias|tatil, yıllık izin|aş FEryaş||Estou de férias.|İzindeyim.
+o ensino básico|ilköğretim|u enSİnu BAziku|1–9. sınıf.
+o ensino secundário|lise|u enSİnu sıkunDAryu|10–12. sınıf; zorunludur.`],
+["En gerekli fiiller",`ser|olmak (kalıcı)|ser||Sou da Turquia.|Türkiye'denim.
+estar|olmak (geçici, yer)|ışTAR|Estar a + mastar = -iyor.|Estou a trabalhar.|Çalışıyorum.
+ter|sahip olmak|ter
+ter de|-mek zorunda olmak|ter dı|Portekiz'de ter que'den daha yaygındır.|Tenho de ir.|Gitmem gerek.
+ir|gitmek|ir||Vou ao supermercado.|Süpermarkete gidiyorum.
+vir|gelmek|vir||Venho de Lisboa.|Lizbon'dan geliyorum.
+fazer|yapmak|faZER||O que estás a fazer?|Ne yapıyorsun?
+poder|-ebilmek|puDER||Posso entrar?|Girebilir miyim?
+querer|istemek|kıRER||Quero um café, se faz favor.|Bir kahve istiyorum, lütfen.
+saber|bilmek|saBER||Não sei onde fica.|Nerede olduğunu bilmiyorum.
+conhecer|tanımak, (bir yeri) bilmek|kunyıSER||Conheces o Porto?|Porto'yu biliyor musun?
+precisar de|ihtiyacı olmak|prısiZAR dı||Preciso de ajuda.|Yardıma ihtiyacım var.
+gostar de|sevmek, hoşlanmak|guşTAR dı||Gosto muito de Portugal.|Portekiz'i çok seviyorum.
+morar|oturmak, ikamet etmek|muRAR||Moro em Coimbra.|Coimbra'da oturuyorum.
+viver|yaşamak|viVER
+pagar|ödemek|paGAR||Posso pagar com cartão?|Kartla ödeyebilir miyim?
+perceber|anlamak, fark etmek|pırsıBER|Brezilya'da daha çok entender.|Não percebi, pode repetir?|Anlamadım, tekrar edebilir misiniz?`]];
+const SZ=SZT.map(x=>[x[0],x[1].split("\n").map(l=>l.split("|"))]);
+const szN=s=>s.toLocaleLowerCase("tr").replace(/ı/g,"i").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
+const szRow=w=>`<div>${sb(w[0].split(" / ")[0])}<span><span class="pt" lang="pt-PT">${esc(w[0])}</span><small>${esc(w[1])}${w[2]?" · "+esc(w[2]):""}</small>${w[3]?`<small class="szn">${esc(w[3])}</small>`:""}${w[4]?`<small class="szn"><button class="vf" data-say="${esc(w[4])}" aria-label="Dinle: ${esc(w[4])}">${esc(w[4])}</button> ${esc(w[5])}</small>`:""}</span></div>`;
+/* arama: konu sözlüğü, hikâyeler, üniteler, meslekler ve seviye kelimelerinin hepsinde */
+let SZA=null;const szAll=()=>{if(SZA)return SZA;const m=new Map(),p=w=>{const k=szN(w[0]);if(!m.has(k))m.set(k,{w,p:k.split(" / ").map(y=>y.replace(/^(o|a|os|as|um|uma) /,"")),t:szN(w[1])})};
+ SZ.forEach(x=>x[1].forEach(p));HKY.forEach(h=>h.w.forEach(p));U.forEach(o=>o.w.forEach(x=>p(x.slice(0,3))));Object.values(F).forEach(o=>o.w.forEach(x=>p(x.slice(0,3))));LXL.forEach(l=>l.forEach(x=>p(x.slice(0,3))));return SZA=[...m.values()]};
+function szFind(q){const s=szN(q).replace(/^(o|a|os|as|um|uma) (?=.)/,""),r=[];if(!s)return r;
+ for(const e of szAll()){const tw=e.t.split(/[\s,;/()]+/);const k=e.p.includes(s)||e.t.split(/, | \/ |; /).includes(s)?0:e.p.some(y=>y.startsWith(s))?1:tw.some(y=>y.startsWith(s))?2:s.length>2&&(e.p.some(y=>y.includes(s))||e.t.includes(s))?3:9;if(k<9)r.push([k,e.w])}
+ const g=r.some(x=>x[0]<3)?r.filter(x=>x[0]<3):r;return g.sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+function szUI(){const q=$("szq").value,o=$("szo");if(!q.trim()){o.innerHTML=SZ.map(x=>`<details class="vbd hk"><summary>${esc(x[0])} <small>${x[1].length} kelime</small></summary><div class="vw szv">${x[1].map(szRow).join("")}</div></details>`).join("");return}
+ const r=szFind(q);o.innerHTML=r.length?`<p class="foot" role="status">${r.length>40?"İlk 40 sonuç; aramayı daraltın.":r.length+" sonuç"}</p><div class="vw szv">${r.slice(0,40).map(szRow).join("")}</div>`:`<p class="foot" role="status">Sözlükte bulunamadı. Üstteki çeviri kutusunu deneyebilirsiniz.</p>`}
+/* sözlükteki kısa hikâyeler. s: paragraflar, her cümle [pt, tr, pt'nin tanınan başka biçimi, tr'nin tanınan başka biçimi] */
+const HKY=[{t:["O Pequeno-Almoço em Lisboa","Lizbon'da Kahvaltı","O Café da Manhã em Lisboa"],l:"A2",
+ s:[[["De manhã cedo, a Sofia saiu de casa com pressa.","Sabah erkenden Sofia evden aceleyle çıktı.","De manhã cedo, Sofia saiu de casa com pressa."],["Tinha uma reunião importante no centro da cidade e precisava de chegar a tempo.","Şehir merkezinde önemli bir toplantısı vardı ve zamanında varması gerekiyordu.","Ela tinha uma reunião importante no centro da cidade e precisava chegar a tempo."]],
+ [["Parou num café pequeno perto da estação, pediu uma bica e uma torrada, e olhou para o relógio.","İstasyonun yakınındaki küçük bir kafede durdu, bir bica (espresso) ve kızarmış ekmek istedi, sonra saate baktı.","Parou num café pequeno perto da estação, pediu uma bica e uma torrada, e olhou o relógio.","İstasyonun yakınındaki küçük bir kafede durdu, bir bica (espresso) ve bir tost istedi, sonra saate baktı."],["O comboio passava dali a dez minutos.","Tren on dakika sonra geçiyordu.","O comboio passava em dez minutos."]],
+ [["Quando ia pagar, percebeu que tinha deixado a carteira em cima da mesa da cozinha.","Ödeme yapacağı sırada cüzdanını mutfak masasının üzerinde unuttuğunu fark etti."],["Ficou sem palavras por um segundo.","Bir anlığına ne diyeceğini bilemedi."]],
+ [["— Não se preocupe, menina — disse o senhor António, atrás do balcão.","— Merak etmeyin kızım — dedi tezgâhın arkasındaki António Bey.","","— Merak etme kızım — dedi tezgahın arkasındaki António Bey."],["— Paga amanhã, quando vier beber o seu café.","— Yarın kahvenizi içmeye geldiğinizde ödersiniz.","— Paga amanhã, quando vier tomar o seu café.","— Yarın kahveni içmeye geldiğinde ödersin."]],
+ [["A Sofia sorriu, agradeceu com simpatia e correu para a estação.","Sofia gülümsedi, içtenlikle teşekkür etti ve istasyona koştu.","Sofia sorriu, agradeceu com carinho e correu para a estação."],["Chegou à reunião dois minutos antes da hora e, no dia seguinte, voltou ao café com o dinheiro e um sorriso.","Toplantıya iki dakika erken vardı; ertesi gün parası ve bir gülümsemeyle kafeye geri döndü."]]],
+ w:[["de manhã cedo","sabah erkenden","dı maNYAN SEdu"],["ter pressa","acelesi olmak","ter PREsa"],["com pressa","aceleyle","kon PREsa"],["chegar a tempo","zamanında varmak","şıGAR a TEMpu"],["a torrada","kızarmış ekmek","a tuHAda"],["o relógio","saat","u hıLOjyu"],["a carteira","cüzdan","a karTEYra"],["perceber","fark etmek","pırsıBER"],["o balcão","tezgâh","u balKAUN"],["não se preocupe","merak etmeyin (resmî)","naun sı prioKUP"],["não te preocupes","merak etme (samimi)","naun tı prioKUpış"],["agradecer com simpatia","içtenlikle teşekkür etmek","agradıSER kon simpaTİa"],["o dinheiro","para","u diNYEYru"],["o sorriso","gülümseme","u suHİzu"]],n:["Não se preocupe resmî, não te preocupes samimidir.","Portekiz'de kahvaltı o pequeno-almoço'dur; café da manhã Brezilya'da kullanılır.","Precisar fiilinden sonra de gelir: precisava de chegar."]},
+{t:["No Mercado de Sábado","Cumartesi Pazarında"],l:"A2",
+ s:[[["Numa manhã de sábado, a Inês foi ao mercado municipal da sua vila.","Bir cumartesi sabahı Inês kasabasının belediye pazarına gitti."],["Ela gostava muito de comprar fruta fresca e legumes diretamente aos produtores locais.","Taze meyve ve sebzeleri doğrudan yerel üreticilerden almayı çok severdi."]],
+ [["Ao passar por uma banca cheia de laranjas do Algarve, parou para falar com o vendedor.","Algarve portakallarıyla dolu bir tezgâhın önünden geçerken satıcıyla konuşmak için durdu.","","Algarve portakallarıyla dolu bir tezgahın önünden geçerken satıcıyla konuşmak için durdu."]],
+ [["— Bom dia, senhor Manuel! Como estão hoje as laranjas? — perguntou a Inês.","— Günaydın Manuel Bey! Bugün portakallar nasıl? — diye sordu Inês."],["— Estão docinhas como mel, menina! Queres provar um gomo?","— Bal gibi tatlılar kızım! Bir dilim tatmak ister misin?"]],
+ [["A Inês provou e sorriu.","Inês tattı ve gülümsedi."],["Levou dois quilos de laranjas, um molho de coentros e um pão quente da padaria ao lado.","İki kilo portakal, bir demet kişniş ve yan taraftaki fırından sıcak bir ekmek aldı."],["Voltou para casa com os sacos cheios e muito satisfeita.","Dolu poşetlerle, çok memnun bir hâlde eve döndü.","","Poşetleri dolu ve oldukça memnun bir şekilde eve döndü."]]],
+ w:[["o mercado","pazar, market","u mırKAdu"],["a vila","kasaba","a Vİla"],["fresco / fresca","taze","FREŞku / FREŞka"],["o produtor","üretici","u pruduTOR"],["a banca","pazar tezgâhı","a BANka"],["o vendedor","satıcı","u vendıDOR"],["o mel","bal","u mel"],["provar","tatmak","pruVAR"],["queres provar?","tatmak ister misin? (samimi)","KErış pruVAR"],["quer provar?","tatmak ister misiniz? (resmî)","ker pruVAR"],["o gomo","dilim (portakal, mandalina)","u GOmu"],["o molho de coentros","kişniş demeti","u MOLyu dı kuENtruş"],["o saco","poşet, torba","u SAku"],["satisfeito / satisfeita","memnun","satişFEYtu / satişFEYta"]],n:["Queres provar? tu ile, samimi konuşmadır. Tanımadığınız birine Quer provar? deyin.","Poşet Portekiz'de o saco'dur; Brezilya'da sacola denir.","O molho hem demet hem sos demektir; demette o açık okunur (MOLyu)."]},
+{t:["Um Bilhete de Comboio para Coimbra","Coimbra'ya Tren Bileti"],l:"B1",
+ s:[[["Na sexta-feira à tarde, o Diogo chegou à estação de comboios do Oriente, em Lisboa.","Cuma öğleden sonra Diogo, Lizbon'daki Oriente tren istasyonuna vardı."],["Ele estava a planear passar o fim de semana em Coimbra para visitar um velho amigo da universidade.","Üniversiteden eski bir arkadaşını ziyaret etmek için hafta sonunu Coimbra'da geçirmeyi planlıyordu."]],
+ [["Havia uma fila comprida na bilheteira, por isso decidiu usar a máquina automática.","Bilet gişesinde uzun bir kuyruk vardı, bu yüzden otomatik makineyi kullanmaya karar verdi."],["No entanto, o ecrã não estava a aceitar o seu cartão bancário.","Ancak ekran banka kartını kabul etmiyordu."],["Um funcionário da CP (Comboios de Portugal) reparou na situação e aproximou-se para ajudar.","Bir CP (Portekiz Demiryolları) görevlisi durumu fark etti ve yardım etmek için yaklaştı."]],
+ [["— Boa tarde. Está a precisar de ajuda com o bilhete? — perguntou o funcionário com simpatia.","— İyi günler. Biletle ilgili yardıma mı ihtiyacınız var? — diye sordu görevli güler yüzle."],["— Sim, por favor. Estou a tentar comprar um bilhete de ida e volta para Coimbra, mas o cartão não funciona.","— Evet, lütfen. Coimbra'ya gidiş-dönüş bileti almaya çalışıyorum ama kart çalışmıyor.","— Sim, por favor. Estou a tentar comprar uma viagem de ida e volta para Coimbra, mas o cartão não funciona."],["— Esta máquina hoje só aceita dinheiro vivo.","— Bu makine bugün sadece nakit para kabul ediyor."],["Pode usar aquela ali ao lado, que já funciona com multibanco.","Şu yan taraftakini kullanabilirsiniz, onda banka kartı (Multibanco) çalışıyor."]],
+ [["O Diogo agradeceu, seguiu até à outra máquina e tirou o bilhete em menos de um minuto.","Diogo teşekkür etti, diğer makineye geçti ve bir dakikadan kısa sürede biletini aldı."],["Ainda teve tempo de comprar um pastel de nata antes de apanhar o comboio das cinco.","Saat beş trenine binmeden önce bir pastel de nata almaya bile vakti kaldı."]]],
+ w:[["a estação de comboios","tren istasyonu","a ıştaSAUN dı komBOyuş"],["a bilheteira","bilet gişesi","a bilyıTEYra"],["a fila","kuyruk, sıra","a Fİla"],["comprido / comprida","uzun","komPRİdu / komPRİda"],["o ecrã","ekran","u eKRAN"],["o funcionário","görevli, memur","u funsiuNAryu"],["a ajuda","yardım","a aJUda"],["o bilhete de ida e volta","gidiş-dönüş bileti","u biLYET dı İda i VOLta"],["funcionar","çalışmak (makine)","funsiuNAR"],["o dinheiro vivo","nakit para","u diNYEYru Vİvu"],["o multibanco","bankamatik, banka kartı sistemi","u multiBANku"],["apanhar o comboio","trene binmek, trene yetişmek","apaNYAR u komBOyu"],["por isso","bu yüzden","pur İsu"],["no entanto","ancak, yine de","nu enTANtu"]],
+ n:["Estar a + mastar, yapılmakta olan işi anlatır: estou a tentar = deniyorum, estava a planear = planlıyordu. Brezilya'da estou tentando denir.","Portekiz: o comboio, a bilheteira, o ecrã, apanhar o comboio. Brezilya: trem, bilheteria, tela, pegar o trem.","Multibanco hem bankamatik ağının hem de kartla ödemenin günlük adıdır: Posso pagar com multibanco?"]},
+{t:["Na Farmácia do Bairro","Mahalle Eczanesinde"],l:"B1",
+ s:[[["Na terça-feira de manhã, o Pedro acordou com uma dor de garganta terrível e o nariz entupido.","Salı sabahı Pedro korkunç bir boğaz ağrısı ve tıkalı bir burunla uyandı."],["Como estava a chover bastante em Braga, vestiu um impermeável e foi a pé até à farmácia mais próxima.","Braga'da oldukça şiddetli yağmur yağdığı için yağmurluğunu giydi ve yürüyerek en yakın eczaneye gitti."]],
+ [["Assim que entrou, tirou a senha no dispensador e esperou alguns minutos pela sua vez.","İçeri girer girmez numaratörden sıra numarası aldı ve sırasının gelmesini birkaç dakika bekledi."],["A farmacêutica chamou o número e recebeu-o ao balcão.","Eczacı numarayı çağırdı ve onu tezgâhın başında karşıladı.","","Eczacı numarayı çağırdı ve onu tezgahın başında karşıladı."]],
+ [["— Bom dia! Em que posso ajudar? — perguntou ela.","— Günaydın! Nasıl yardımcı olabilirim? — diye sordu."],["— Bom dia. Estou constipado desde ontem à noite e tenho a garganta muito inflamada.","— Günaydın. Dün geceden beri üşütmüşüm (nezleyim) ve boğazım çok iltihaplı."],["Não tenho febre, mas custa-me muito a engolir.","Ateşim yok ama yutkunmakta çok zorlanıyorum."],["— Vou dar-lhe umas pastilhas para a garganta e um spray nasal para aliviar o nariz.","— Size boğazınız için pastil ve burnunuzu rahatlatmak için burun spreyi vereceğim."],["Tome uma pastilha a cada quatro horas.","Dört saatte bir tane pastil alın."],["Se não melhorar em três dias, convém ir ao centro de saúde.","Üç gün içinde iyileşmezseniz sağlık ocağına gitmeniz iyi olur."]],
+ [["O Pedro pagou os medicamentos, desejou um bom dia de trabalho à farmacêutica e voltou para casa para preparar um chá quente com limão.","Pedro ilaçların parasını ödedi, eczacıya iyi çalışmalar diledi ve limonlu sıcak bir çay hazırlamak için eve döndü."]]],
+ w:[["a dor de garganta","boğaz ağrısı","a dor dı garGANta"],["o nariz entupido","tıkalı burun","u naRİZ entuPİdu"],["estar constipado","nezle olmak, üşütmüş olmak","ışTAR konştiPAdu"],["o impermeável","yağmurluk","u impırmiAvel"],["a pé","yürüyerek","a pe"],["tirar a senha","sıra numarası almak","tiRAR a SAnya"],["a minha vez","benim sıram","a MİNya veş"],["a farmacêutica","eczacı (kadın)","a farmaSEUtika"],["a garganta","boğaz","a garGANta"],["custar a engolir","yutkunmakta zorlanmak","kuşTAR a enguLİR"],["a pastilha","pastil","a paşTİLya"],["aliviar","rahatlatmak, hafifletmek","aliviAR"],["melhorar","iyileşmek","mılyuRAR"],["o chá","çay","u şa"]],
+ n:["Estou constipado = nezleyim. İngilizce constipated (kabız) ile karıştırmayın; kabız, Portekiz'de com prisão de ventre'dir.","Eczane, banka ve resmî dairelerde önce makineden sıra numarası alınır: tirar a senha.","Yağmurluk o impermeável'dir; Brezilya'da capa de chuva denir."]},
+{t:["Alugar uma Viatura no Aeroporto","Havalimanında Araç Kiralama"],l:"B1",
+ s:[[["Ao aterrar em Faro, o Henrique dirigiu-se ao balcão de aluguer de automóveis para levantar a viatura que tinha reservado pela internet.","Faro'ya iniş yaptıktan sonra Henrique, internetten rezerve ettiği aracı teslim almak için araç kiralama bankosuna yöneldi."],["Precisava de um carro económico para percorrer as aldeias do Algarve durante uma semana.","Bir hafta boyunca Algarve köylerini gezmek için ekonomik bir arabaya ihtiyacı vardı."]],
+ [["O empregado verificou a carta de condução e o passaporte, e depois entregou-lhe as chaves.","Görevli ehliyetini ve pasaportunu kontrol etti, ardından ona anahtarları teslim etti."]],
+ [["— O veículo está estacionado no parque descoberto, no lugar quarenta e dois — explicou o jovem.","— Araç açık otoparkta, kırk iki numaralı yerde park hâlinde — diye açıkladı genç görevli."],["— O depósito está cheio e deve devolvê-lo nas mesmas condições.","— Depo dolu ve aracı aynı şekilde teslim etmelisiniz."],["Atenção às portagens eletrónicas na autoestrada, pois o carro já traz o identificador instalado.","Otoyoldaki elektronik gişelere dikkat edin, çünkü arabada geçiş cihazı (Via Verde) zaten takılı.","","Otoyoldaki elektronik gişelere dikkat edin, ancak arabada geçiş cihazı (Via Verde) zaten takılı."]],
+ [["O Henrique ajustou os espelhos retrovisores, ligou o GPS e arrancou devagar em direção à saída.","Henrique dikiz aynalarını ayarladı, GPS'i açtı ve yavaşça çıkışa doğru hareket etti."],["Ficou encantado com a paisagem cheia de amendoeiras e figueiras ao longo da estrada nacional.","Devlet yolu boyunca uzanan badem ve incir ağaçlarıyla dolu manzaraya hayran kaldı."]]],
+ w:[["aterrar","inmek (uçak)","atıHAR"],["o aluguer","kiralama","u aluGER"],["alugar","kiralamak","aluGAR"],["a viatura","araç","a viaTUra"],["levantar a viatura","aracı teslim almak","lıvanTAR a viaTUra"],["o depósito","yakıt deposu; para yatırma","u dıPOzitu"],["devolver","geri vermek","dıvolVER"],["a autoestrada","otoyol","a autoşTRAda"],["o identificador","otoyol geçiş cihazı","u identifikaDOR"],["o espelho retrovisor","dikiz aynası","u ışPELyu hetroviZOR"],["arrancar","hareket etmek, kalkmak (araç)","ahanKAR"],["a paisagem","manzara","a payZAjayn"],["a amendoeira","badem ağacı","a amenduEYra"],["a figueira","incir ağacı","a fiGEYra"]],
+ n:["Levantar hem kaldırmak hem teslim almak, çekmek demektir: levantar uma encomenda (paket), levantar dinheiro (para).","Portekiz: aterrar, o aluguer, a carta de condução, o depósito, a portagem. Brezilya: aterrissar, aluguel, carteira de motorista, tanque, pedágio.","Pois burada çünkü demektir; konuşmada tek başına evet, öyle anlamında da çok duyulur."]},
+{t:["Uma Fuga de Água na Cozinha","Mutfakta Su Sızıntısı"],l:"B1",
+ s:[[["Na quarta-feira à noite, enquanto preparava o jantar, a Beatriz ouviu um ruído estranho debaixo do lava-loiça.","Çarşamba akşamı Beatriz akşam yemeğini hazırlarken lavabonun altından garip bir ses duydu."],["Abriu o armário e descobriu que um cano estava a pingar sem parar, formando uma poça no chão.","Dolabı açtı ve bir borunun durmaksızın damladığını, yerde bir su birikintisi oluşturduğunu fark etti."]],
+ [["Fechou imediatamente a torneira de segurança e telefonou a um canalizador recomendado pelo vizinho.","Hemen emniyet vanasını kapattı ve komşusunun tavsiye ettiği bir tesisatçıya telefon etti.","","Hemen ana vanayı (emniyet musluğunu) kapattı ve komşusunun tavsiye ettiği bir tesisatçıya telefon etti."],["Felizmente, o técnico morava perto e apareceu vinte minutos depois com uma mala de ferramentas.","Neyse ki usta yakında oturuyordu ve yirmi dakika sonra bir alet çantasıyla çıkageldi."]],
+ [["— O vedante de borracha está gasto e a junta desapertou-se — diagnosticou o profissional depois de examinar a tubagem com uma lanterna.","— Lastik conta aşınmış ve bağlantı gevşemiş — diye teşhis koydu usta, boru hattını el feneriyle inceledikten sonra.","","— Kauçuk conta aşınmış ve bağlantı gevşemiş — diye teşhis koydu usta, boru hattını el feneriyle inceledikten sonra."],["— Tenho aqui uma peça sobresselente, resolvo isto num instante.","— Yanımda yedek bir parça var, bunu bir anda hallederim."]],
+ [["Em menos de um quarto de hora, a reparação ficou concluída e o chão já estava enxuto.","Çeyrek saatten kısa bir sürede tamirat tamamlandı ve yer artık kuruydu.","","Çeyrek saatten kısa bir sürede tamirat tamamlandı ve yer çoktan kurumuştu."],["A Beatriz pagou o serviço por transferência imediata e suspirou de alívio.","Beatriz hizmet bedelini anında havaleyle ödedi ve rahat bir nefes aldı.","","Beatriz hizmet bedelini anında havale (MB Way) ile ödedi ve rahat bir nefes aldı."]]],
+ w:[["a fuga de água","su sızıntısı, su kaçağı","a FUga dı Agua"],["o lava-loiça","mutfak lavabosu, evye","u LAva LOYsa"],["o canalizador","su tesisatçısı","u kanalizaDOR"],["o cano","boru","u KAnu"],["pingar","damlamak","pinGAR"],["a torneira","musluk, vana","a turNEYra"],["o vedante","conta","u vıDANt"],["gasto / gasta","aşınmış","GAŞtu / GAŞta"],["a ferramenta","alet","a fıhaMENta"],["a peça sobresselente","yedek parça","a PEsa sobrısıLENt"],["a reparação","tamir","a hıparaSAUN"],["num instante","bir anda, hemen","nun ışTANT"],["debaixo de","-in altında","dıBAYşu dı"],["enxuto / enxuta","kuru, kurulanmış","enŞUtu / enŞUta"]],
+ n:["Portekiz: o lava-loiça, o canalizador, a peça sobresselente. Brezilya: pia, encanador, peça de reposição.","Estava a pingar = damlıyordu. Geçmişte süren iş: estava a + mastar.","Evde su kaçağı olursa: Há uma fuga de água. Pode vir hoje? = Su kaçağı var. Bugün gelebilir misiniz?"]},
+{t:["Abrir uma Conta Bancária","Bankada Hesap Açmak"],l:"B1",
+ s:[[["Na quinta-feira à tarde, o Gonçalo dirigiu-se à sucursal de um banco no centro de Aveiro para abrir uma conta à ordem.","Perşembe öğleden sonra Gonçalo, vadesiz bir hesap açmak için Aveiro merkezindeki bir banka şubesine gitti."],["Como tinha acabado de se mudar para Portugal, precisava de um IBAN português para receber o seu ordenado e pagar as despesas mensais.","Portekiz'e yeni taşındığı için maaşını almak ve aylık giderlerini ödemek üzere bir Portekiz IBAN'ına ihtiyacı vardı."]],
+ [["Sentou-se à secretária da gestora de cliente e entregou os documentos exigidos: o título de residência, o Número de Identificação Fiscal (NIF) e um comprovativo de morada.","Müşteri temsilcisinin masasına oturdu ve istenen belgeleri teslim etti: oturum kartı, Vergi Kimlik Numarası (NIF) ve adres belgesi (ikametgâh).","","Müşteri temsilcisinin masasına oturdu ve istenen belgeleri teslim etti: oturum kartı, Vergi Kimlik Numarası (NIF) ve adres belgesi (ikametgah)."]],
+ [["— Vai querer associar um cartão de débito à conta e ativar o acesso ao homebanking? — perguntou a gestora enquanto preenchia o formulário no computador.","— Hesaba bir banka kartı tanımlamak ve internet bankacılığı erişimini etkinleştirmek ister misiniz? — diye sordu müşteri temsilcisi bilgisayardaki formu doldururken.","","— Hesaba bir banka (debit) kartı tanımlamak ve internet bankacılığı erişimini etkinleştirmek ister misiniz? — diye sordu müşteri temsilcisi bilgisayardaki formu doldururken."],["— Sim, por favor. Também gostaria de saber se existem comissões de manutenção elevadas neste tipo de conta.","— Evet, lütfen. Ayrıca bu hesap türünde yüksek hesap işletim ücretleri olup olmadığını öğrenmek isterim."],["— Se domiciliar o seu vencimento connosco, fica isento da comissão mensal durante o primeiro ano.","— Maaşınızı bankamıza yönlendirirseniz, ilk yıl boyunca aylık işletim ücretinden muaf olursunuz."],["Basta assinar estas folhas e fazer um depósito inicial simbólico na caixa.","Bu sayfaları imzalamanız ve vezneye sembolik bir ilk para yatırmanız yeterli.","","Sadece bu sayfaları imzalamanız ve gişeden sembolik bir başlangıç para yatırma işlemi yapmanız yeterli."]],
+ [["O Gonçalo rubricou os contratos, definiu o código PIN do novo cartão e saiu da agência com o comprovativo de abertura na mão.","Gonçalo sözleşmeleri parafladı, yeni kartının PIN kodunu belirledi ve elinde hesap açılış belgesiyle şubeden ayrıldı."]]],
+ w:[["abrir uma conta","hesap açmak","aBRİR Uma KONta"],["a conta à ordem","vadesiz hesap","a KONta a ORdayn"],["a sucursal","banka şubesi","a sukurSAL"],["o ordenado","maaş, aylık","u ordıNAdu"],["a despesa","gider, masraf","a dışPEza"],["a gestora de cliente","müşteri temsilcisi (kadın)","a jışTOra dı kliENT"],["o título de residência","oturum kartı","u Tİtulu dı hıziDENsya"],["o comprovativo de morada","adres belgesi","u kompruvaTİvu dı muRAda"],["o cartão de débito","banka kartı","u karTAUN dı DEbitu"],["a comissão","işlem ücreti, komisyon","a kumiSAUN"],["isento / isenta","muaf","iZENtu / iZENta"],["fazer um depósito","para yatırmak","faZER un dıPOzitu"],["a caixa","vezne, kasa; kutu","a KAYşa"],["rubricar","paraflamak","hubriKAR"]],
+ n:["Portekiz: a conta à ordem, o comprovativo de morada. Brezilya: conta corrente, comprovante de residência.","O ordenado ve o vencimento ikisi de maaş demektir. Domiciliar o vencimento, maaşı o bankaya yönlendirmektir.","Bankada işe yarar: Quais são as comissões desta conta? = Bu hesabın ücretleri neler?"]}];
+const SEG=/[^.!?\n]+[.!?]*\n?|\n/g;let hkTr=true;
+const hkUI=()=>{const e=$("hky");if(!e)return;const op=[...e.querySelectorAll("details")].map(d=>d.open);
+ e.innerHTML=`<h3 class="hkh">Sözlükteki kısa hikâyeler</h3>`+HKY.map((h,i)=>`<details class="vbd hk" ${op[i]?"open":""}><summary><span class="pt">${esc(h.t[0])}</span> <small>${esc(h.t[1])} · ${h.l}</small></summary><div class="row"><button class="btn" data-hktr aria-pressed="${hkTr}">${hkTr?"Türkçeyi gizle":"Türkçeyi göster"}</button></div>${h.s.map(p=>`<div class="hkp">${p.map(x=>`<div class="hks">${sb(x[0].replace(/— ?/g,""))}<div><p class="pt" lang="pt-PT">${esc(x[0])}</p>${hkTr?`<p class="hkt">${esc(x[1])}</p>`:""}</div></div>`).join("")}</div>`).join("")}<h4>Hikâyedeki kelimeler</h4><div class="vw">${h.w.map(x=>`<div>${sb(x[0])}<span><span class="pt">${esc(x[0])}</span><small>${esc(x[1])} · ${esc(x[2])}</small></span></div>`).join("")}</div>${h.n?`<h4>Notlar</h4><ul class="hkn">${h.n.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</details>`).join("")};
+document.addEventListener("click",e=>{if(e.target.closest("[data-hktr]")){hkTr=!hkTr;hkUI();$("hky").querySelector("details[open] [data-hktr]")?.focus()}});
+hkUI();
+$("szk").innerHTML=`<h3 class="hkh">Sözlük</h3><label for="szq" class="szl">Türkçe ya da Portekizce bir kelime arayın</label><input id="szq" type="search" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Örn. ekran, durak, talho"><div id="szo"></div>`;
+$("szq").addEventListener("input",szUI);szUI();
 let TX=null;
 function trIdx(){if(TX)return TX;const P=new Map(),Q=new Map(),P2=new Map();
- const put=(m,k,v)=>{if(!k||!v)return;const a=m.get(k)||[];if(!a.some(x=>x.toLowerCase()===v.toLowerCase())&&a.length<3)a.push(v);m.set(k,a)};
+ const put=(m,k,v)=>{if(!k||!v)return;const a=m.get(k)||[];const sp=s=>s.toLocaleLowerCase("tr").split(/ \/ |, /),hv=a.flatMap(sp);if(!sp(v).every(x=>hv.includes(x))&&a.length<3)a.push(v);m.set(k,a)};
  const cl=s=>s.replace(/\s*\([^)]*\)/g,"").replace(/\s*\.\.\./g,"").trim();
  const add=(pt,tr)=>{if(/[→=+]/.test(pt))return;const a=pt.split(" / ").map(cl),b=tr.split(" / ").map(cl),pair=a.length>1&&a.length===b.length;
   a.forEach((x,i)=>{const v=pair?b[i]:b.join(" / ");put(P,ptN(x),v);const y=ptN(x).replace(/^(o|a|os|as|um|uma) /,"");if(y!==ptN(x))put(P2,y,v);
@@ -1861,6 +2070,8 @@ function trIdx(){if(TX)return TX;const P=new Map(),Q=new Map(),P2=new Map();
  Object.values(F).forEach(o=>{o.w.forEach(x=>add(x[0],x[1]));o.p.forEach(x=>add(x[0],x[1]))});
  U.forEach(o=>o.g.ex.forEach(x=>{if(!/[\/-]/.test(x[0]+x[1]))add(x[0],x[1])}));
  Object.values(DG).forEach(d=>d.l.forEach(x=>add(gx(x[1]),x[2])));
+ SZ.forEach(s=>s[1].forEach(x=>{add(x[0],x[1]);if(x[4]){put(P,ptN(x[4]),x[5]);put(Q,tkN(x[5]),x[4])}}));
+ HKY.forEach(h=>{h.w.forEach(x=>add(x[0],x[1]));[h.t].concat(...h.s).forEach(x=>{put(P,ptN(x[0]),x[1]);if(x[2])put(P,ptN(x[2]),x[1]);put(Q,tkN(x[1]),x[0]);if(x[3])put(Q,tkN(x[3]),x[0]);const a=x[0].match(SEG),b=x[1].match(SEG);if(a.length>1&&a.length===b.length)a.forEach((y,i)=>{if(!P.has(ptN(y)))put(P,ptN(y),b[i].trim());if(!Q.has(tkN(b[i])))put(Q,tkN(b[i]),y.trim())})})});
  P2.forEach((v,k)=>{if(!P.has(k))P.set(k,v)});
  return TX={pt:P,tr:Q,gen:null}}
 const trHit=(s,src)=>{const X=trIdx(),k=src==="pt"?ptN(s):tkN(s);return X[src].get(k)||null};
@@ -1869,7 +2080,7 @@ function trFull(s,src){const h=trHit(s,src);if(h)return h;const X=trIdx();
  if(!X.gen){X.gen={pt:new Map(),tr:new Map()};const p=(m,k,v)=>{const a=m.get(k)||[];if(!a.includes(v))a.push(v);m.set(k,a)};genS().forEach(g=>{p(X.gen.pt,ptN(g.pt),g.tr);p(X.gen.pt,ptN(g.alt),g.tr);p(X.gen.tr,tkN(g.tr),g.pt)})}
  return X.gen[src].get(src==="pt"?ptN(s):tkN(s))||null}
 /* en uzun eşleşmelerle parçala */
-function trCut(s,src){const w=s.split(/[\s.,!?;:…“”"«»()]+/).filter(Boolean),out=[];for(let i=0;i<w.length;){let n=Math.min(7,w.length-i),h=null;for(;n>0;n--){h=trHit(w.slice(i,i+n).join(" "),src);if(h)break}n=n||1;out.push({w:w.slice(i,i+n).join(" "),n,h});i+=n}return out}
+function trCut(s,src){const w=noD(s).split(/[\s.,!?;:…“”"«»()]+/).filter(Boolean),out=[];for(let i=0;i<w.length;){let n=Math.min(7,w.length-i),h=null;for(;n>0;n--){h=trHit(w.slice(i,i+n).join(" "),src);if(h)break}n=n||1;out.push({w:w.slice(i,i+n).join(" "),n,h});i+=n}return out}
 const detect=s=>{const l=" "+s.toLocaleLowerCase("tr")+" ",q=s.slice(0,300);
  const hp=!!trHit(q,"pt"),ht=!!trHit(q,"tr");if(hp!==ht)return hp?"pt":"tr";
  const cov=src=>trCut(q,src).reduce((a,x)=>a+(x.h?2*x.n:0),0);
@@ -1877,9 +2088,12 @@ const detect=s=>{const l=" "+s.toLocaleLowerCase("tr")+" ",q=s.slice(0,300);
  const pt=cov("pt")+(l.match(/[ãõáâêéíóôúà]/g)||[]).length+3*(l.match(/ (não|que|o|os|as|é|para|com|uma|um|do|da|no|na|eu|por|se|em)(?= )/g)||[]).length;
  return pt>tr?"pt":"tr"};
 const trG=(s,src)=>`<p style="margin:12px 0 0"><a class="btn" target="_blank" rel="noopener noreferrer" href="https://translate.google.com/?op=translate&sl=${src}&tl=${src==="tr"?"pt-PT":"tr"}&text=${encodeURIComponent(s.slice(0,1500))}">Google Çeviri'de aç</a> <span class="foot">Metin Google'a gönderilir; özel bilgi içeren metinler için kullanmayın.</span></p>`;
-function trOff(s,src){const out=$("trout"),seg=s.match(/[^.!?\n]+[.!?]*\n?|\n/g)||[s];trLast=null;for(const id of ["trsay","trcopy","trnotes"])$(id).disabled=true;$("trkw").innerHTML="";
- const whole=trFull(s,src),full=whole?[whole.join(" / ")]:seg.filter(x=>x.trim()).map(x=>{const h=trFull(x.trim(),src);return h?h[0]+(/[.!?]$/.test(h[0])?"":(x.trim().match(/[.!?]+$/)||[""])[0]):null});
- if(full.length&&full.every(Boolean)){const t=full.join(" ");out.className="trout"+(src==="tr"?" pt":"");out.textContent=t;trLast={src,inp:s,out:src==="tr"?t.split(" / ")[0]:t};$("trsay").disabled=$("trcopy").disabled=false;trMsg("Çeviri programın kendi sözlüğünden yapıldı (internet gerekmez).");return}
+function trOff(s,src){const out=$("trout"),seg=s.match(SEG)||[s];trLast=null;for(const id of ["trsay","trcopy","trnotes"])$(id).disabled=true;$("trkw").innerHTML="";
+ const whole=trFull(s,src),full=whole?[whole.join(" / ")]:[],sg=whole?[]:seg.filter(x=>x.trim());
+ /* önce yan yana üç cümle birlikte aranır: konuşma satırları sözlükte bütün olarak durur */
+ for(let i=0;i<sg.length;){let n=Math.min(3,sg.length-i),h=null;for(;n>0;n--){h=trFull(sg.slice(i,i+n).join("").trim(),src);if(h)break}n=n||1;const x=sg.slice(i,i+n).join("");
+  full.push(h?h[0]+(/[.!?]$/.test(h[0])?"":(x.trim().match(/[.!?]+$/)||[""])[0])+(/\n\s*$/.test(x)?"\n":""):null);i+=n}
+ if(full.length&&full.every(Boolean)){const t=full.join(" ").replace(/\n /g,"\n").trim();out.className="trout"+(src==="tr"?" pt":"");out.textContent=t;trLast={src,inp:s,out:src==="tr"?t.split(" / ")[0]:t};$("trsay").disabled=$("trcopy").disabled=false;trMsg("Çeviri programın kendi sözlüğünden yapıldı (internet gerekmez).");return}
  const cut=trCut(s.slice(0,600),src),ok=cut.filter(x=>x.h).length;out.className="trout";
  out.innerHTML=(ok?`<p class="foot" style="margin:0 0 8px">Bu cümlenin tamamı sözlükte yok. Kelime kelime karşılıkları:</p><div style="display:grid;gap:4px">${cut.map(x=>`<div><b>${esc(x.w)}</b> → ${x.h?esc(x.h.join(" / ")):'<span class="ph">sözlükte yok</span>'}</div>`).join("")}</div>`:'<span class="ph">Bu metin programın sözlüğünde yok.</span>')+trG(s,src);
  trMsg("Tam cümle çevirisi için Google Çeviri'yi açabilir ya da programı Claude'da kullanabilirsiniz.")}
