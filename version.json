@@ -1,7 +1,7 @@
 {
-    "version":  "2026.12.15.2317",
+    "version":  "2026.12.15.2327",
     "file":  "index.html",
-    "sha256":  "05304872c4279c864a44225201fabd6a91d77c473e45afc415ea05686430df12",
-    "notes":  "Ilerlemeyi sifirlarken onay; yedek geri yukleme guvenligi; daha dogal cumleler",
+    "sha256":  "5e64d78754e0dfebf1cf4662e45b9c9d554b3e22d5039cefcab53ee47d10ec66",
+    "notes":  "Aralikli tekrar, fiil cekim tablosu, seviye kelimelerine okunus, yedek hatirlatmasi, profil simgesi",
     "date":  "2026-12-15"
 }

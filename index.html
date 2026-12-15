@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1a44b8">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<meta name="app-version" content="2026.12.15.2317">
+<meta name="app-version" content="2026.12.15.2327">
 <title>Portekizce Yol Haritası</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -529,6 +529,16 @@ footer.band{padding-bottom:calc(clamp(24px,4vw,56px) + var(--sb))}
 .earb{width:84px;height:84px;border-radius:50%;border:0;background:var(--cf,#1a44b8);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
 .earb svg{width:40px;height:40px}.earb:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 .earw{min-height:1.6em;margin:10px 0;font-size:18px}#earm:empty{display:none}
+.vbd{margin-top:24px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.vbd summary{cursor:pointer;font:700 17px/1.4 var(--fd);min-height:32px}.vbd label{display:block;margin:12px 0 6px;font-weight:600}
+.vbd select{width:100%;max-width:360px;min-height:46px;font:16px var(--ft);padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.vf{border:0;background:none;color:var(--co);font:600 16px var(--fd);padding:8px 4px;min-height:40px;cursor:pointer;text-align:left}.vf:hover{text-decoration:underline}.vf:focus-visible{outline:3px solid var(--yel)}
+/* profil: sağ üstte boş avatar; menü kaydırılsa da yerinde kalır */
+.nav ul{min-width:0}
+.nav a.av{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1.5px solid var(--line);border-radius:50%;background:var(--srf)}
+.nav a.av svg{width:26px;height:26px}body[data-v=home] .nav a.av{margin-left:auto}
+.nav a.av[aria-current=page]{border-color:var(--co)}
+@media(max-width:720px){.nav ul{flex:1 1 auto}.nav .wrap{gap:10px}}
 /* uzun basınca düğme yazısı seçilmesin; ders ve çeviri metinleri kopyalanabilir kalsın */
 button,.btn,.nav,.hc,.tile,.card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 </style>
@@ -537,7 +547,7 @@ button,.btn,.nav,.hc,.tile,.card{-webkit-user-select:none;user-select:none;-webk
 <div id="nojs" role="alert" style="margin:0;padding:18px 20px;background:#fff4d6;color:#3b2a00;font:16px/1.5 system-ui,sans-serif;border-bottom:3px solid #e0a100"><b>Program bu görünümde açılamadı.</b><br>Dosya önizlemesinde (WhatsApp, e-posta, iPhone Dosyalar) bölümler boş kalır. <b>Android:</b> dosyayı telefona kaydedin, sonra Chrome ile açın. <b>iPhone:</b> dosya önizlemesi programı çalıştırmaz; programın internet adresini Safari ile açın.</div>
 <nav class="nav" aria-label="Bölümler"><div class="wrap">
  <a class="brand" href="#top"><i>PT</i><span>Portekizce Yol Haritası</span></a>
- <ul><li><a class="nl" href="#top">Ana sayfa</a></li><li><a class="nl" href="#unite">Üniteler</a></li><li><a class="nl" href="#labs">Testler</a></li><li><a class="nl" href="#diyalog">Diyalog</a></li><li><a class="nl" href="#ceviri">Çeviri</a></li><li><a class="nl" href="#telaffuz">Telaffuz</a></li><li><a class="nl" href="#profil">Profil</a></li></ul>
+ <ul><li><a class="nl" href="#top">Ana sayfa</a></li><li><a class="nl" href="#unite">Üniteler</a></li><li><a class="nl" href="#labs">Testler</a></li><li><a class="nl" href="#diyalog">Diyalog</a></li><li><a class="nl" href="#ceviri">Çeviri</a></li><li><a class="nl" href="#telaffuz">Telaffuz</a></li></ul><a class="nl av" href="#profil" aria-label="Profil" title="Profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/></svg></a>
 </div></nav>
 <header class="band top" id="top">
  <svg class="scene" id="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
@@ -559,7 +569,7 @@ button,.btn,.nav,.hc,.tile,.card{-webkit-user-select:none;user-select:none;-webk
  <a class="hc" href="#ceviri"><b>Çeviri</b><span>Türkçe ↔ Portekizce</span></a>
  <a class="hc" href="#telaffuz"><b>Telaffuz ve plan</b><span>Sesler, haftalık plan</span></a>
  <a class="hc" href="#profil"><b>Profil</b><span>Seviye, ilerleme, yedek</span></a>
-</div><div class="wrap" id="iosCard"></div></nav>
+</div><div class="wrap" id="bkCard"></div><div class="wrap" id="iosCard"></div></nav>
 <main>
  <section class="band" id="profil" style="padding-bottom:0"><div class="wrap">
   <div class="uhead"><h2>Kullanıcı kartı</h2><span class="foot">Bilgileriniz yalnızca bu tarayıcıda saklanır. Başka bir cihaza taşımak ya da kaybetmemek için yedek alın.</span>
@@ -721,7 +731,7 @@ const allW=()=>{const a=[];U.forEach((u,ui)=>u.w.forEach((w,j)=>a.push({id:`${ui
 const trN=s=>s.toLocaleLowerCase("tr").replace(/\([^)]*\)/g,"").replace(/[.,!?'’]/g,"").replace(/\s+/g," ").trim();
 const trA=s=>trN(s).replace(/ı/g,"i").replace(/ş/g,"s").replace(/ğ/g,"g").replace(/ç/g,"c").replace(/ö/g,"o").replace(/ü/g,"u").replace(/â/g,"a");
 function checkTr(inp,tr){const alts=[tr,...tr.split(/[\/,]/)].map(trN).filter(Boolean);if(alts.includes(trN(inp)))return 2;if(alts.map(trA).includes(trA(inp)))return 1;return 0}
-const lexW=()=>{const a=[];for(let l=0;l<=XL().l;l++)LXL[l].forEach((w,j)=>a.push({id:`x:${l}-${j}`,pt:w[0],tr:w[1],pr:"",lv:l}));return a};
+const lexW=()=>{const a=[];for(let l=0;l<=XL().l;l++)LXL[l].forEach((w,j)=>a.push({id:`x:${l}-${j}`,pt:w[0],tr:w[1],pr:w[2]||"",lv:l}));return a};
 function newEx(){const m=st.em||"img",W=allW().concat(m==="img"?[]:lexW()),uw=W.filter(x=>x.id.startsWith(st.u+"-"));
  let pool=m==="img"?uw.filter(x=>x.img):uw,note="";
  if(m==="img"&&pool.length<4){const extra=W.filter(x=>x.img&&!pool.includes(x));pool=pool.concat(shuf(extra).slice(0,6-pool.length));note="Bu ünitede resmi çizilebilen kelime az olduğu için diğer ünitelerden de kelime eklendi."}
@@ -806,7 +816,7 @@ function bkClean(s){const O=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:{},N=
  const o={u:s.u,t:/^[wxspgcq]$/.test(s.t)?s.t:"w",s:s.s?1:0,k:{},b:{},st:{},h:[]};
  for(const id of Object.keys(O(s.k)))if(s.k[id]&&I(id))o.k[id]=1;
  for(const i of Object.keys(O(s.b)))if(/^\d$/.test(i)&&U[i])o.b[i]=N(s.b[i],0,6);
- for(const id of Object.keys(O(s.st)))if(I(id)){const x=O(s.st[id]);o.st[id]={c:N(x.c,0,1e5),w:N(x.w,0,1e5),r:N(x.r,0,5)};if(D(x.l))o.st[id].l=x.l}
+ for(const id of Object.keys(O(s.st)))if(I(id)){const x=O(s.st[id]);o.st[id]={c:N(x.c,0,1e5),w:N(x.w,0,1e5),r:N(x.r,0,5)};if(D(x.l))o.st[id].l=x.l;if(typeof x.v==="number")o.st[id].v=N(x.v,0,4)}
  const K=x=>{x=O(x);const y={k:S(x.k,200),a:S(x.a,300),c:S(x.c,300),g:S(x.g,300),ok:!!x.ok,p:x.p?1:0};if(I(x.id))y.id=x.id;else if(G(U,x.gi))y.gi=x.gi;else return null;if(x.t)y.t=1;return y};
  for(const h of Array.isArray(s.h)?s.h.slice(-60):[]){const x=O(h);if(!["d","w","m"].includes(x.t)||!D(x.d))continue;const n=N(x.n,1,500,1),y={t:x.t,p:S(x.p,12),d:x.d,sc:N(x.sc,0,n),n};if(Array.isArray(x.key)){const k=x.key.slice(0,500).map(K).filter(Boolean);if(k.length)y.key=k}o.h.push(y)}
  const p=O(s.pr);if(S(p.ad)&&(W(F,p.alan)||p.alan==="mesleki"&&W(F,p.mes)))o.pr={ad:S(p.ad),yas:S(p.yas,3),cins:S(p.cins),egt:S(p.egt),alan:p.alan,mes:p.alan==="mesleki"?p.mes:"",sa:Array.isArray(p.sa)?p.sa.filter(R).slice(0,12):[]};
@@ -846,7 +856,7 @@ const BackupManager={
   reader.readAsText(file)},
  /* onaydan sonra: depoya yaz ve bellekteki durumu değiştir (yoksa sonraki save() yedeği ezer) */
  apply(b){
-  st=b.st;st.st=st.st||{};st.h=st.h||[];
+  st=b.st;st.bkd=today();st.st=st.st||{};st.h=st.h||[];
   fc={i:0,f:false,rev:false};qz=null;lb={mode:null};ex=null;cz=null;gm=null;pl=null;pe=false;
   if(b.data["pt-yol-ceviri"]!==undefined&&$("trin")){$("trin").value=b.data["pt-yol-ceviri"].slice(0,4000);trUI()}
   save();render()}};
@@ -893,7 +903,11 @@ function goEl(id){const pn=id==="plan";setView(pn?"telaffuz":id,true);if(pn)$("p
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();goEl(a.getAttribute("href").slice(1));return}
  const b=e.target.closest("[data-home]");if(!b)return;const k=b.dataset.home;if(k==="unit")goEl("unite");else if(k==="daily"){if(dailyDeck().deck.length)startCards("g");else startTest("d")}else if(k==="level")startPlacement()});
 addEventListener("popstate",()=>{setView(location.hash.slice(1));scrollTo({top:0,behavior:"instant"})});
-function homeUI(avg){const ad=st.pr&&st.pr.ad?st.pr.ad.split(" ")[0]:"";
+/* 50 kelime ya da 100 XP'den sonra, son yedek 30 günden eskiyse ana sayfada yedek önerisi ("Sonra" 14 gün gizler) */
+function bkHome(){const e=$("bkCard");if(!e)return;const n=Object.keys(st.k).length,old=(d,g)=>!d||dayN(d)>=g;
+ e.innerHTML=!st.s&&(n>=50||(st.xp&&st.xp.tot>=100))&&old(st.bkd,30)&&old(st.bkn,14)?`<div class="iosc"><p><b>İlerlemenizi yedekleyin</b><br>${n} kelime biliyorsunuz. Tarayıcı verileri silinirse ilerlemeniz de gider; yedek dosyası bunu önler.</p><div class="row" style="margin:0"><button class="btn pri" id="bkhome">Yedek al</button><button class="btn" id="bklater">Sonra</button></div></div>`:""}
+const bkDone=()=>{st.bkd=today();save();bkHome()};
+function homeUI(avg){bkHome();const ad=st.pr&&st.pr.ad?st.pr.ad.split(" ")[0]:"";
  $("hh").textContent=ad?`Merhaba, ${ad}`:"Portekizce Yol Haritası";
  const b=$("hbar");b.hidden=!!st.s;b.innerHTML=st.s?"":`${esc(LVN(XL().l))} seviyesi · %${avg} tamamlandı<i><b style="width:${avg}%"></b></i>`;
  $("hcta").innerHTML=`<button class="btn hgo" data-home="unit">${st.s?"Başla":"Devam et"}: Ünite ${st.u+1}, ${esc(U[st.u].tr)}</button>`+(st.lv?"":'<button class="btn hsec" data-home="level">Seviyemi öğren</button>');
@@ -910,14 +924,14 @@ function renderUnit(){
  for(const b of $("tabs").children)b.setAttribute("aria-selected",b.dataset.t===st.t);
  const pn=$("panel");
  if(st.t==="w"){
-  pn.innerHTML=`<div class="scroll"><table><thead><tr><th>Portekizce</th><th class="hidesm">Okunuşu</th><th>Türkçe</th><th></th><th></th></tr></thead><tbody>${u.w.map((w,j)=>{const k=st.k[st.u+"-"+j];return `<tr class="${k?"known":""}"><td class="pt">${esc(w[0])}${isWeak(st.u+"-"+j)?'<span class="wk">zayıf</span>':""}<div class="pr" style="font-size:13px;color:var(--co);font-weight:400" ${""}></div></td><td class="pr hidesm">${esc(w[2])}</td><td>${esc(w[1])}</td><td>${sb(w[0])}</td><td><label class="chk"><input type="checkbox" data-k="${st.u}-${j}" ${k?"checked":""}><span class="hidesm">Biliyorum</span></label></td></tr>`}).join("")}</tbody></table></div>`;
+  pn.innerHTML=`<p class="foot" style="margin:0 0 10px">Okunuşta <b>BÜYÜK</b> hece vurguludur. <b>r-</b> ve <b>rr</b> yerine yazılan <b>h</b>, düz h değil, gırtlaktan gelen r sesidir (o arroz → u aHOŞ).</p><div class="scroll"><table><thead><tr><th>Portekizce</th><th class="hidesm">Okunuşu</th><th>Türkçe</th><th></th><th></th></tr></thead><tbody>${u.w.map((w,j)=>{const k=st.k[st.u+"-"+j];return `<tr class="${k?"known":""}"><td class="pt">${esc(w[0])}${isWeak(st.u+"-"+j)?'<span class="wk">zayıf</span>':""}<div class="pr" style="font-size:13px;color:var(--co);font-weight:400" ${""}></div></td><td class="pr hidesm">${esc(w[2])}</td><td>${esc(w[1])}</td><td>${sb(w[0])}</td><td><label class="chk"><input type="checkbox" data-k="${st.u}-${j}" ${k?"checked":""}><span class="hidesm">Biliyorum</span></label></td></tr>`}).join("")}</tbody></table></div>`;
   if(matchMedia("(max-width:600px)").matches)pn.querySelectorAll("td.pt div").forEach((d,j)=>d.textContent=u.w[j][2]);
  }else if(st.t==="x"){renderEx(pn);
  }else if(st.t==="s"){renderSk(pn);
  }else if(st.t==="p"){
   pn.innerHTML=`<div class="phr">${u.p.map(p=>`<div>${sb(p[0])}<p style="margin:0"><b class="pt">${esc(p[0])}</b><span>${esc(p[1])}</span></p></div>`).join("")}</div>`;
  }else if(st.t==="g"){
-  pn.innerHTML=`<div class="gram"><div><h3>${esc(u.g.t)}</h3>${u.g.p.map(x=>`<p>${x}</p>`).join("")}</div><div class="ex">${u.g.ex.map(e=>`<div><span class="pt">${esc(e[0])}</span><span>${esc(e[1])}</span></div>`).join("")}</div></div><div id="gmq">${gmHTML()}</div>`;
+  pn.innerHTML=`<div class="gram"><div><h3>${esc(u.g.t)}</h3>${u.g.p.map(x=>`<p>${x}</p>`).join("")}</div><div class="ex">${u.g.ex.map(e=>`<div><span class="pt">${esc(e[0])}</span><span>${esc(e[1])}</span></div>`).join("")}</div></div><div id="vbc">${vbHTML()}</div><div id="gmq">${gmHTML()}</div>`;
  }else if(st.t==="c"){
   const n=u.w.length;if(!fc.ord)fc.ord=u.w.map((x,j)=>j).sort((a,b)=>wt(`${st.u}-${b}`)-wt(`${st.u}-${a}`));fc.i=((fc.i%n)+n)%n;const wi=fc.ord[fc.i],w=u.w[wi];const k=st.k[st.u+"-"+wi],wk=isWeak(st.u+"-"+wi);
   const front=fc.rev?`<div class="big">${esc(w[1])}</div>`:`<div class="big">${esc(w[0])}</div>`;
@@ -1031,6 +1045,10 @@ const LXS=[
 `a notícia=haber;o jornal=gazete;a revista=dergi;o jornalista=gazeteci;a televisão=televizyon;a rádio=radyo;as redes sociais=sosyal medya;o governo=hükümet;o presidente=cumhurbaşkanı;o primeiro-ministro=başbakan;as eleições=seçimler;votar=oy vermek;a lei=kanun;o direito=hak, hukuk;o dever=görev;a sociedade=toplum;a cultura=kültür;a tradição=gelenek;a religião=din;a língua=dil;o sotaque=aksan;a comunidade=topluluk;o imigrante=göçmen;a integração=uyum;a diferença=fark;a igualdade=eşitlik;a liberdade=özgürlük;a paz=barış;a guerra=savaş;a crise=kriz;a economia=ekonomi;a inflação=enflasyon;a habitação=konut;o ambiente=çevre;a poluição=kirlilik;a reciclagem=geri dönüşüm;o clima=iklim;a energia=enerji;a saúde pública=halk sağlığı;a educação=eğitim;a universidade=üniversite;o curso=bölüm, kurs;o diploma=diploma;a bolsa=burs;o exame=sınav;a nota=not;aprovar=geçmek, onaylamak;reprovar=sınavda kalmak;a opinião=görüş;a ideia=fikir;o problema=sorun;a solução=çözüm;a vantagem=avantaj;a desvantagem=dezavantaj;o objetivo=hedef;o sonho=hayal, rüya;o futuro=gelecek;o passado=geçmiş;o presente=şimdi, hediye;o desenvolvimento=gelişme;o resultado=sonuç;a causa=sebep;a consequência=sonuç, etki;a razão=sebep, haklılık;a verdade=gerçek;a mentira=yalan;a confiança=güven;o respeito=saygı;a responsabilidade=sorumluluk;a oportunidade=fırsat;o risco=risk;o medo=korku;a esperança=umut;a saudade=özlem;o sentimento=duygu;a relação=ilişki;o casal=çift;a amizade=arkadaşlık;portanto=bu yüzden;porém=ancak;embora=-e rağmen;além disso=ayrıca;por exemplo=örneğin;na verdade=aslında;de facto=gerçekten de;no entanto=bununla birlikte;por isso=bu nedenle;afinal=sonuçta;achar=düşünmek;acreditar=inanmak;concordar=katılmak (fikre);discordar=katılmamak;defender=savunmak;criticar=eleştirmek;sugerir=önermek;propor=teklif etmek;decidir=karar vermek;escolher=seçmek;resolver=çözmek;tentar=denemek;conseguir=başarmak;evitar=kaçınmak;aproveitar=faydalanmak;desistir=vazgeçmek;preocupar-se=endişelenmek;habituar-se=alışmak;queixar-se=şikâyet etmek;aumentar=artmak;diminuir=azalmak;comparar=karşılaştırmak;depender de=-e bağlı olmak;pertencer=ait olmak;participar=katılmak;organizar=düzenlemek;partilhar=paylaşmak;importante=önemli;necessário=gerekli;possível=mümkün;impossível=imkânsız;provável=muhtemel;comum=yaygın, ortak;raro=nadir;grave=ciddi;justo=adil;injusto=adaletsiz;público=kamu;privado=özel;atual=güncel;antigo=eski, antik;moderno=modern;estrangeiro=yabancı;nacional=ulusal;internacional=uluslararası;local=yerel;o vizinho do lado=yan komşu;a manifestação=gösteri, eylem;o debate=tartışma;a entrevista de emprego=iş görüşmesi;o anúncio=ilan, duyuru;a vaga=boş kadro;a candidata=aday (kadın);o candidato=aday;a cidadania=vatandaşlık;o voluntariado=gönüllülük;a solidariedade=dayanışma`,
 `o empréstimo=kredi;a hipoteca=ipotek;os juros=faiz;a dívida=borç;a poupança=birikim;o investimento=yatırım;o lucro=kâr;o prejuízo=zarar;a receita=gelir;a despesa=gider;o imposto=vergi;o IRS=gelir vergisi;o IVA=KDV;a declaração de rendimentos=gelir beyannamesi;o reembolso=iade, geri ödeme;a multa=para cezası;a coima=idari para cezası;o tribunal=mahkeme;o advogado=avukat;o juiz=hakim;o processo=dava, süreç;a queixa=şikâyet;a denúncia=ihbar;o crime=suç;a testemunha=tanık;o contrato de arrendamento=kira sözleşmesi;o inquilino=kiracı;o despejo=tahliye;a cláusula=sözleşme maddesi;a assinatura=imza;a procuração=vekâletname;o notário=noter;o registo=kayıt, sicil;a certidão=resmi belge;reconhecer=tanımak, onaylamak;autenticar=onaylatmak;anexar=ek olarak eklemek;solicitar=talep etmek;exigir=şart koşmak;cumprir=yerine getirmek;garantir=garanti etmek;comprovar=kanıtlamak;esclarecer=açıklığa kavuşturmak;agradecer=teşekkür etmek;lamentar=esef etmek;informar=bilgilendirmek;comunicar=bildirmek;confirmar=onaylamak;adiar=ertelemek;antecipar=öne almak;negociar=müzakere etmek;liderar=liderlik etmek;gerir=yönetmek;coordenar=koordine etmek;avaliar=değerlendirmek;analisar=analiz etmek;planear=planlamak;implementar=uygulamak;a gestão=yönetim;a estratégia=strateji;o projeto=proje;o desempenho=performans;a produtividade=verimlilik;a competência=yetkinlik;a qualificação=nitelik;a carta de motivação=motivasyon mektubu;o recrutamento=işe alım;o despedimento=işten çıkarılma;a indemnização=tazminat;o subsídio de desemprego=işsizlik maaşı;o subsídio de férias=tatil ikramiyesi;o subsídio de Natal=Noel ikramiyesi;a licença de maternidade=doğum izni;o horário flexível=esnek çalışma saati;o teletrabalho=uzaktan çalışma;a deslocação=iş seyahati;o fornecedor=tedarikçi;a entrega=teslimat;o stock=stok;a qualidade=kalite;a reclamação=resmi şikâyet;o livro de reclamações=şikâyet defteri;a garantia=garanti;a devolução=iade;o consumidor=tüketici;o argumento=argüman;a perspetiva=bakış açısı;o ponto de vista=görüş açısı;a hipótese=varsayım;a conclusão=sonuç, çıkarım;a dúvida=şüphe, soru;a certeza=kesinlik;a preocupação=endişe;a prioridade=öncelik;a exigência=talep, gereklilik;a obrigação=yükümlülük;a permissão=izin;a proibição=yasak;o regulamento=yönetmelik;a norma=kural;o critério=kriter;o requisito=koşul;o procedimento=prosedür;a medida=önlem;a política=politika;o setor=sektör;a indústria=sanayi;o comércio=ticaret;o turismo=turizm;a agricultura=tarım;a tecnologia=teknoloji;a inteligência artificial=yapay zekâ;o desafio=zorluk;a crítica=eleştiri;o êxito=başarı;o fracasso=başarısızlık;o esforço=çaba;a capacidade=kapasite, yetenek;a vontade=istek, irade;o hábito=alışkanlık;o comportamento=davranış;a atitude=tutum;o preconceito=önyargı;a discriminação=ayrımcılık;os direitos humanos=insan hakları;o compromisso=taahhüt;a negociação=müzakere;eficiente=verimli;eficaz=etkili;sustentável=sürdürülebilir;adequado=uygun;suficiente=yeterli;indispensável=vazgeçilmez;evidente=apaçık;complexo=karmaşık;relevante=konuyla ilgili;temporário=geçici;permanente=kalıcı;obrigatório=zorunlu;opcional=isteğe bağlı;gratuito=ücretsiz;disponível=müsait;anterior=önceki;seguinte=sonraki;contudo=yine de;todavia=ancak;assim que=-ir -irmez;desde que=-dığı sürece;a não ser que=-madıkça;caso=-mesi durumunda;apesar de=-e rağmen;em vez de=-in yerine;tendo em conta=göz önünde bulundurarak;relativamente a=ile ilgili olarak;o orçamento familiar=aile bütçesi;a renda acessível=uygun kira;o seguro automóvel=araç sigortası;a franquia=muafiyet tutarı;o sinistro=hasar olayı;a apólice=poliçe;o prémio=prim, ödül;a cobertura=teminat`];
 const LXL=LXS.map(s=>s.split(";").map(x=>x.trim()).filter(Boolean).map(x=>{const i=x.indexOf("=");return [x.slice(0,i).trim(),x.slice(i+1).trim()]}));
+/* A1.1 ve A1.2 seviye kelimelerinin okunuşu (LXS ile aynı sırada) */
+const LXP=[`u pay;a mayn;u irMAUN;a irMAN;u FİLyu;a FİLya;u aVO;a aVO;a kriANsa;u Omayn;a kaBEsa;a maun;u pe;u OLyu;a BOka;u BRAsu;a PERna;u kaBElu;vırMELyu;aZUL;VERD;amaRElu;BRANku;PREtu;GRAND;pıKEnu;NOvu;VELyu;bon;mau;KENT;FRİu;buNİtu;a sıGUNda FEYra;a TERsa FEYra;a KUARta FEYra;a KİNta FEYra;a SEYşta FEYra;u SAbadu;u duMİNgu;u Dİa;a NOYT;u meş;u Anu;a kaDEYra;a PORta;a jaNEla;u LİVru;a kaNEta;u tılıMOvel;a ŞAV;u KAhu;a HUa;a siDAD;a alDEYa;u GAtu;u kaun;u sol;a ŞUva;kuMER;bıBER`,
+`a kaMİza;aş KALsaş;u kaZAku;uş saPAtuş;u vışTİdu;a SAya;aj MEYaş;u şaPEU;u TEMpu;u VENtu;a NEV;a NUvayn;u kaLOR;u GUARda ŞUva / u şaPEU dı ŞUva;u pıKEnu alMOsu;u alMOsu;a alFAS;a baTAta;u FRANgu;a KARN;a sıNOra;u KEYju;u pıPİnu;a manTEYga;u aSUkar;u sal;a laRANja;a maSAN;a baNAna;u tuMAT;a sıBOla;u aZEYT;u friguRİfiku;u fuGAUN;a KAma;u suFA;a KAza dı BAnyu;u şuVEYru;a SAla;u ışPELyu;a tuALya;u LİŞu;limPAR;kuziNYAR;laVAR;aBRİR;fıŞAR;komPRAR;venDER;durMİR;akurDAR;oVİR;ver;saBER;kıRER;puDER;prısiZAR dı;SEdu;TARD;SEMPR;NUNka;aj VEzış;MUYNtu;POku;fıLİŞ;TRİŞT;kanSAdu;duENT;FAsil;diFİsil;HApidu;LENtu;LİMpu;SUju;ŞEYu;vaZİu;aBERtu;fıŞAdu;ka;la`];
+LXP.forEach((s,l)=>{const a=s.split(";");if(a.length===LXL[l].length)a.forEach((p,j)=>{LXL[l][j][2]=p})});
 let pl=null;
 function startPlacement(){const qs=[];
  U.forEach((u,ui)=>{const ix=shuf(u.w.map((x,j)=>j)).slice(0,2);
@@ -1092,12 +1110,16 @@ document.addEventListener("submit",e=>{
 /* ---------- izleme ve analiz ---------- */
 const IT=id=>{let m;
  if(m=id.match(/^(p:)?(\d+)-(\d+)$/)){const u=U[m[2]];const a=u&&(m[1]?u.p:u.w)[m[3]];return a?{id,pt:a[0],tr:a[1],pr:m[1]?"":a[2],u:+m[2],k:m[1]?"p":"w"}:null}
- if(m=id.match(/^x:(\d+)-(\d+)$/)){const a=LXL[m[1]]&&LXL[m[1]][m[2]];return a?{id,pt:a[0],tr:a[1],pr:"",u:-1,lv:+m[1],k:"w"}:null}
+ if(m=id.match(/^x:(\d+)-(\d+)$/)){const a=LXL[m[1]]&&LXL[m[1]][m[2]];return a?{id,pt:a[0],tr:a[1],pr:a[2]||"",u:-1,lv:+m[1],k:"w"}:null}
  if(m=id.match(/^f(p?):(\w+)-(\d+)$/)){const f=F[m[2]];const a=f&&(m[1]?f.p:f.w)[m[3]];return a?{id,pt:a[0],tr:a[1],pr:m[1]?"":a[2],u:-1,fk:m[2],k:m[1]?"p":"w"}:null}
  return null};
 const wt=id=>{const o=st.st[id];return o?1+o.r*2+(o.w>o.c?1:0):2};
-const rec=(id,ok)=>{const o=st.st[id]||{c:0,w:0,r:0};if(ok){o.c++;o.r=Math.max(0,o.r-1)}else{o.w++;o.r=Math.min(5,o.r+2)}o.l=today();st.st[id]=o};
-const nudge=(id,ok)=>{const o=st.st[id]||{c:0,w:0,r:0};o.r=ok?Math.max(0,o.r-1):Math.min(5,o.r+1);st.st[id]=o};
+/* aralıklı tekrar: doğru bilinen kelime 1, 3, 7, 21, 60 gün sonra yeniden sorulur; yanlışta baştan başlar */
+const RIV=[1,3,7,21,60],markD=(o,ok)=>{const d=today();if(!ok)o.v=0;else if(o.v===undefined)o.v=0;else if(o.l!==d)o.v=Math.min(RIV.length-1,o.v+1);o.l=d};
+const dayN=s=>Math.round((new Date(today()+"T12:00")-new Date(s+"T12:00"))/864e5);
+const dueIds=()=>{const a=[];for(const id in st.st){const o=st.st[id];if(!o.l||o.r>0||!(st.k[id]||o.c>=2)||!IT(id))continue;const g=RIV[o.v===undefined?Math.min(3,o.c):o.v],n=dayN(o.l);if(n>=g)a.push([id,n/g])}return a.sort((x,y)=>y[1]-x[1]).map(x=>x[0])};
+const rec=(id,ok)=>{const o=st.st[id]||{c:0,w:0,r:0};if(ok){o.c++;o.r=Math.max(0,o.r-1)}else{o.w++;o.r=Math.min(5,o.r+2)}markD(o,ok);st.st[id]=o};
+const nudge=(id,ok)=>{const o=st.st[id]||{c:0,w:0,r:0};o.r=ok?Math.max(0,o.r-1):Math.min(5,o.r+1);markD(o,ok);st.st[id]=o};
 const weakIds=()=>Object.keys(st.st).filter(id=>st.st[id].r>0&&IT(id)).sort((a,b)=>st.st[b].r-st.st[a].r||st.st[b].w-st.st[a].w);
 const isWeak=id=>(st.st[id]?.r||0)>0;
 function wpick(ids,n){const a=ids.slice(),out=[];while(out.length<n&&a.length){const ws=a.map(wt);let r=Math.random()*ws.reduce((x,y)=>x+y,0),k=0;while(k<a.length-1&&(r-=ws[k])>0)k++;out.push(a.splice(k,1)[0])}return out}
@@ -1138,11 +1160,11 @@ function specialDeck(){const g=topicDeck(3),w=weakIds().slice(0,15).map(id=>({ty
  for(const c of g){out.push(c);for(const x of w)if(IT(x.id).u===c.u&&!out.includes(x))out.push(x)}
  for(const x of w)if(!out.includes(x))out.push(x);return out}
 function dailyDeck(){const N=dN(),wk=weakIds(),share=Math.min(.7,.3+wk.length*.04),nw=Math.min(wk.length,Math.round(N*share));
- const d=topicDeck(1).concat(wk.slice(0,nw).map(id=>({ty:"i",id}))),f=fk();
- if(f&&F[f]){const fr=F[f].w.map((x,j)=>`f:${f}-${j}`).filter(id=>!isWeak(id)&&(st.st[id]?.c||0)<2).slice(0,2);fr.forEach(id=>d.push({ty:"i",id}))}
+ const du=dueIds().slice(0,Math.round(N*.3)),d=topicDeck(1).concat(wk.slice(0,nw).concat(du).map(id=>({ty:"i",id}))),f=fk();
+ if(f&&F[f]){const fr=F[f].w.map((x,j)=>`f:${f}-${j}`).filter(id=>!isWeak(id)&&!du.includes(id)&&(st.st[id]?.c||0)<2).slice(0,2);fr.forEach(id=>d.push({ty:"i",id}))}
  lexIds(XL().l).filter(id=>!st.k[id]&&!isWeak(id)).slice(0,2+XL().l).forEach(id=>d.push({ty:"i",id}));
  for(let u=st.u;u<U.length&&d.length<N+1;u++)U[u].w.forEach((x,j)=>{const id=`${u}-${j}`;if(d.length<N+1&&!st.k[id]&&!d.some(c=>c.id===id))d.push({ty:"i",id})});
- return {deck:d,nw}}
+ return {deck:d,nw,nd:du.length}}
 function startCards(kind){const D=kind==="g"?dailyDeck().deck:kind==="v"?levelDeck():specialDeck();if(!D.length)return;lb={mode:"cards",kind,deck:kind==="g"?D:D,i:0,f:false,ok:0,no:0};renderLab();goEl("labs")}
 const back='<button class="btn" id="lhome">Panele dön</button>';
 /* günlük ders sorusu: kelimede anlam, konuda dilbilgisi sorusu; seçenekler sorunun altında */
@@ -1178,7 +1200,7 @@ function renderLab(){const L=$("lab");
  const dd=dailyDeck(),sd=specialDeck(),dsd=st.ds===today();
  const a=acc(),ak=Object.keys(a).sort((x,y)=>pct(a[x])-pct(a[y])),wk=weakIds().slice(0,8);
  L.innerHTML=`<div class="tests">${tiles}</div>
- <div class="study"><div class="tt hot"><h3>Günlük çalışma</h3><span class="cnt">${dd.deck.length} kart: ${dd.nw} zayıf kelime${dd.deck.some(c=>c.ty==="g")?", 1 konu kartı":""}, geri kalanı yeni. Zayıf kelime arttıkça payı %70'e kadar yükselir.</span><span class="st ${dsd?"ok":""}">${dsd?"Bugün tamamlandı":"Bugün bekliyor"}</span><button class="btn pri" id="ldaily">${dsd?"Tekrar çalış":"Çalışmaya başla"}</button></div>
+ <div class="study"><div class="tt hot"><h3>Günlük çalışma</h3><span class="cnt">${dd.deck.length} kart: ${dd.nw} zayıf kelime${dd.nd?`, ${dd.nd} tekrar zamanı gelen kelime`:""}${dd.deck.some(c=>c.ty==="g")?", 1 konu kartı":""}, geri kalanı yeni. Zayıf kelime arttıkça payı %70'e kadar yükselir.</span><span class="st ${dsd?"ok":""}">${dsd?"Bugün tamamlandı":"Bugün bekliyor"}</span><button class="btn pri" id="ldaily">${dsd?"Tekrar çalış":"Çalışmaya başla"}</button></div>
  <div class="tt"><h3>Özel çalışma kartları</h3><span class="cnt">Test yanlışlarınızdan oluşur: ${sd.filter(c=>c.ty==="i").length} kelime/kalıp, ${sd.filter(c=>c.ty==="g").length} konu kartı.</span><span class="st">${sd.length?"Hazır":"Henüz yok: önce bir test çözün"}</span><button class="btn" id="lspecial" ${sd.length?"":"disabled"}>Kartları aç</button></div>
  ${(()=>{const L=XL().l,ids=lexIds(L),kn=ids.filter(id=>st.k[id]).length;return `<div class="tt"><h3>${esc(LVN(L))} seviye kelimeleri</h3><span class="cnt">Bu seviyede ${ids.length} yeni kelime öğretilir (A1.1: ${LXL[0].length} → B1.2: ${LXL[5].length}). Alıştırma ve testlerde ${lexUpTo(L).length+U.reduce((a,u)=>a+u.w.length,0)} farklı kelime kullanılıyor.</span><span class="st ${kn>=ids.length?"ok":""}">${kn} / ${ids.length} öğrenildi</span><button class="btn" data-lvw="1" ${kn>=ids.length&&!ids.some(isWeak)?"disabled":""}>Seviye kelimelerini çalış</button></div>`})()}</div>
  <div class="two an"><div><h3>Konu başarısı</h3>${ak.length?ak.map(k=>{const pp=pct(a[k]);return `<div class="tb ${pp<70?"weak":""}"><span>${esc(tname(k))}</span><div class="bar"><i style="width:${pp}%"></i></div><b>%${pp}</b></div>`}).join("")+'<p class="foot" style="margin:8px 0 0">Kırmızı çubuklar %70\'in altındaki konulardır; bunların konu kartları özel desteye eklenir.</p>':'<p class="empty">Henüz test cevabı yok. Günlük testle başlayın.</p>'}
@@ -1191,14 +1213,15 @@ function render(){renderTop();renderProfile();renderLab();renderUnit();renderPla
 document.addEventListener("click",e=>{
  const t=e.target.closest("button,input");if(!t)return;
  if(t.id==="tclose"){$("toast").hidden=true;return}
- if(t.id==="bkexp"){let r=null;try{r=BackupManager.exportData()}catch(e){}
+ if(t.id==="bklater"){st.bkn=today();save();bkHome();return}
+ if(t.id==="bkexp"||t.id==="bkhome"){let r=null;try{r=BackupManager.exportData()}catch(e){}
   const show=(head,tip)=>{bkToast(`<p><b>${head}</b></p><p>${bkSummary(st)}</p>${tip?`<p class="foot">${tip}</p>`:""}<div class="row" style="justify-content:flex-start"><button class="btn" id="bkcopy">Panoya kopyala</button><button class="btn pri" id="tclose">Tamam</button></div>`);$("toast").dataset.bk=r?r.json:""};
   const fn=r?esc(r.filename):"";
   if(r&&r.p){show(`Yedek dosyası hazırlanıyor: ${fn}`,(r.share?"Açılan paylaşım ekranında \"Dosyalara Kaydet\"i seçin.":"Açılan onay penceresinde kaydetmeyi onaylayın."));
-   r.p.then(()=>show(`${r.share?"Yedek gönderildi":"Yedek kaydedildi"}: ${fn}`,""),e=>{const c=e&&e.code;show(c==="declined"?"Kaydetme iptal edildi.":c==="rate_limited"?"Bir kaydetme penceresi zaten açık; biraz sonra tekrar deneyin.":"Bu görünümde dosya kaydedilemiyor.","Yedeği panoya kopyalayıp bir metin dosyasına yapıştırarak (adı .json ile bitsin) saklayabilirsiniz.")})}
-  else show(r?`Yedek dosyası indirildi: ${fn}`:"Yedek hazırlanamadı.","İndirme başlamadıysa yedeği panoya kopyalayıp bir metin dosyasına yapıştırın (adı .json ile bitsin).");
+   r.p.then(()=>bkDone()||show(`${r.share?"Yedek gönderildi":"Yedek kaydedildi"}: ${fn}`,""),e=>{const c=e&&e.code;show(c==="declined"?"Kaydetme iptal edildi.":c==="rate_limited"?"Bir kaydetme penceresi zaten açık; biraz sonra tekrar deneyin.":"Bu görünümde dosya kaydedilemiyor.","Yedeği panoya kopyalayıp bir metin dosyasına yapıştırarak (adı .json ile bitsin) saklayabilirsiniz.")})}
+  else r&&bkDone(),show(r?`Yedek dosyası indirildi: ${fn}`:"Yedek hazırlanamadı.","İndirme başlamadıysa yedeği panoya kopyalayıp bir metin dosyasına yapıştırın (adı .json ile bitsin).");
   return}
- if(t.id==="bkcopy"){const j=$("toast").dataset.bk||JSON.stringify(BackupManager.collect());navigator.clipboard?.writeText(j).then(()=>{t.textContent="Kopyalandı ✓"},()=>{t.textContent="Kopyalanamadı"});return}
+ if(t.id==="bkcopy"){const j=$("toast").dataset.bk||JSON.stringify(BackupManager.collect());navigator.clipboard?.writeText(j).then(()=>{t.textContent="Kopyalandı ✓";bkDone()},()=>{t.textContent="Kopyalanamadı"});return}
  if(t.id==="bkimp"){$("bkfile").value="";$("bkfile").click();return}
  if(t.id==="bkok"&&bkPend){const b=bkPend;bkPend=null;BackupManager.apply(b);bkToast(`<p><b>Yedek geri yüklendi.</b> ${bkSummary(st)}</p><div class="row" style="justify-content:flex-start"><button class="btn pri" id="tclose">Tamam</button></div>`);return}
  if(t.id==="bkno"){bkPend=null;$("toast").hidden=true;return}
@@ -1331,6 +1354,13 @@ function genG(){if(GG)return GG;let sd=20262025;const rnd=()=>{sd=(sd*1103515245
   add(5,{q:`Eu falo ___ ${n}. (${tr})`,o:DE,c:DE[ai],tr:`falar de (… hakkında konuşmak) + ${pt} → ${DE[ai]} ${n}`,lv:1})});
  const P=T.map(sh),out=[];let k=0;while(out.length<2500&&P.some(x=>x.length)){const x=P[k%7];if(x.length)out.push(x.pop());k++}
  GG=out.map((q,i)=>({...q,id:"q:"+i}));return GG}
+/* fiil çekim tablosu: mastar|anlam|şimdiki|geçmiş|örnek|çevirisi (eu, tu, ele/ela, nós, eles) */
+const VBS=["ser|olmak (kalıcı)|sou,és,é,somos,são|fui,foste,foi,fomos,foram|Sou turco.|Türküm.","estar|olmak (geçici, yer)|estou,estás,está,estamos,estão|estive,estiveste,esteve,estivemos,estiveram|Ontem estive em casa.|Dün evdeydim.","ter|sahip olmak|tenho,tens,tem,temos,têm|tive,tiveste,teve,tivemos,tiveram|Tenho uma consulta amanhã.|Yarın bir muayenem var.","ir|gitmek|vou,vais,vai,vamos,vão|fui,foste,foi,fomos,foram|Ontem fui ao médico.|Dün doktora gittim.","fazer|yapmak|faço,fazes,faz,fazemos,fazem|fiz,fizeste,fez,fizemos,fizeram|O que fizeste ontem?|Dün ne yaptın?","poder|-ebilmek|posso,podes,pode,podemos,podem|pude,pudeste,pôde,pudemos,puderam|Posso entrar?|Girebilir miyim?","querer|istemek|quero,queres,quer,queremos,querem|quis,quiseste,quis,quisemos,quiseram|Quero aprender português.|Portekizce öğrenmek istiyorum.","vir|gelmek|venho,vens,vem,vimos,vêm|vim,vieste,veio,viemos,vieram|Venho da Turquia.|Türkiye'den geliyorum.","ver|görmek|vejo,vês,vê,vemos,veem|vi,viste,viu,vimos,viram|Viste o autocarro?|Otobüsü gördün mü?","dar|vermek|dou,dás,dá,damos,dão|dei,deste,deu,demos,deram|O médico deu-me uma receita.|Doktor bana reçete verdi.","saber|bilmek|sei,sabes,sabe,sabemos,sabem|soube,soubeste,soube,soubemos,souberam|Não sei.|Bilmiyorum.","dizer|söylemek|digo,dizes,diz,dizemos,dizem|disse,disseste,disse,dissemos,disseram|O que disse?|Ne dediniz?","pôr|koymak|ponho,pões,põe,pomos,põem|pus,puseste,pôs,pusemos,puseram|Onde pus a chave?|Anahtarı nereye koydum?","falar|konuşmak|falo,falas,fala,falamos,falam|falei,falaste,falou,falámos,falaram|Falo um pouco de português.|Biraz Portekizce konuşuyorum.","comer|yemek|como,comes,come,comemos,comem|comi,comeste,comeu,comemos,comeram|Ontem comi peixe.|Dün balık yedim."].map(s=>{const a=s.split("|");return {i:a[0],t:a[1],pr:a[2].split(","),pa:a[3].split(","),e:a[4],et:a[5]}});
+let vb=0,vbo=false;
+function vbHTML(){const v=VBS[vb],P=["eu","tu","ele / ela","nós","eles / elas"],T=["ben","sen","o","biz","onlar"],fu=v.i==="ir"?["irei","irás","irá","iremos","irão"]:["vou","vais","vai","vamos","vão"].map(x=>x+" "+v.i),b=s=>`<button class="vf" data-say="${esc(s)}" aria-label="Dinle: ${esc(s)}">${esc(s)}</button>`;
+ return `<details class="vbd" id="vbd" ${vbo?"open":""}><summary>Fiil çekim tablosu: en sık 15 fiil</summary><label for="vbs">Fiil</label><select id="vbs">${VBS.map((x,i)=>`<option value="${i}" ${i===vb?"selected":""}>${esc(x.i)} = ${esc(x.t)}</option>`).join("")}</select><div class="scroll"><table><thead><tr><th>Kişi</th><th>Şimdiki</th><th>Geçmiş</th><th>Gelecek</th></tr></thead><tbody>${P.map((p,i)=>`<tr><td><b>${p}</b><br><small>${T[i]}</small></td><td>${b(v.pr[i])}</td><td>${b(v.pa[i])}</td><td>${b(fu[i])}</td></tr>`).join("")}</tbody></table></div><p>${sb(v.e)} <b class="pt">${esc(v.e)}</b> = ${esc(v.et)}</p><p class="foot">Dinlemek için çekime dokunun. Resmî konuşmada <b>o senhor / a senhora</b> ele / ela gibi çekilir. Gelecek için günlük dilde ir + mastar kullanılır${v.i==="ir"?"; ir fiilinde ise \"vou\" tek başına yeter (Amanhã vou a Lisboa), tabloda resmî gelecek biçimi var":""}.</p></details>`}
+document.addEventListener("change",e=>{if(e.target.id==="vbs"){vb=+e.target.value||0;vbo=true;$("vbc").innerHTML=vbHTML();$("vbs").focus()}});
+document.addEventListener("toggle",e=>{if(e.target.id==="vbd")vbo=e.target.open},true);
 let gm=null;
 function newGm(){const L=Math.min(2,XL().l),pool=genG().filter(q=>q.lv<=L),cur=pool.filter(q=>q.lv===L),oth=pool.filter(q=>q.lv<L);
  const nc=oth.length?7:10,qs=shuf([...shuf(cur).slice(0,nc),...shuf(oth).slice(0,10-nc)]).map(q=>({...q,o:shuf(q.o)}));gm={qs,i:0,sc:0,ans:null}}
