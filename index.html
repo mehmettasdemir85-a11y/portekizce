@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1a44b8">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<meta name="app-version" content="2026.12.16.0108">
+<meta name="app-version" content="2026.12.16.2244">
 <title>Portekizce Yol Haritası</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -340,6 +340,7 @@ form.pf{padding:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
 .pw span{padding:3px 10px;border-radius:8px;font-weight:700}
 .pw .g{background:color-mix(in srgb,var(--ok) 16%,var(--bg));color:var(--ok)}
 .pw .m{background:color-mix(in srgb,var(--yel) 30%,var(--bg));color:light-dark(#6b4a00,#f6c21c)}
+.mheard.live{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-style:normal;min-height:2em}.pw .w{background:var(--tint);color:var(--mute)}
 .pw .b{background:color-mix(in srgb,var(--bad) 14%,var(--bg));color:var(--bad)}
 .prt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;margin-top:10px;font-size:15px}
 .spoff{font-size:14px;color:var(--mute);margin:12px 0 0}
@@ -1527,12 +1528,18 @@ getD().then(d=>{if(d){
   d.onState(({state,reason})=>{if(state==="listening"){if(!st.micOk){st.micOk=1;save()}if(mic.on)micMsg("Dinliyorum… Konuşun, bitince mikrofona tekrar basın.")}if(state==="idle"&&reason==="not_granted")micDenied();if(state==="idle"&&mic.on)micDone(reason)})}
  if((st.t==="x"||st.t==="s")&&!mic.on&&!(ex&&ex.ans)&&!(cz&&cz.ans))renderUnit()});
 const micMsg=t=>{const m=$("mst");if(m)m.textContent=t};
-const micHeard=()=>{const h=$("mheard"),s=(mic.txt+" "+(mic.part||"")).trim();if(h)h.textContent=s?`“${s}”`:""};
+/* o anda söylenmesi beklenen Portekizce metin */
+const micTgt=()=>mic.ctx==="x"?ex&&ex.qs[ex.i]&&ex.qs[ex.i].w.pt:mic.ctx==="s"?cz&&cz.qs[cz.i]&&cz.qs[cz.i].p.pt:"";
+/* konuşurken: hedef kelime ekranda yazılıysa kelimeler anlaşıldıkça renklenir, değilse (cevap gizliyse) duyulan yazılır */
+const micHeard=()=>{const h=$("mheard"),s=(mic.txt+" "+(mic.part||"")).trim(),t=micTgt();if(!h)return;
+ if(mic.on&&t&&mic.ctx==="x"&&ex&&!ex.ans&&!ex.qs[ex.i].tq){const r=s?pScore(t,[s]):null;h.className="mheard pw live";h.innerHTML=r?r.words.map(x=>`<span class="${x.s>=.8?"g":x.s>=.5?"m":"w"}">${esc(x.w)}</span>`).join(""):"";return}
+ h.className="mheard";h.textContent=s?`“${s}”`:""};
 const micBtn=on=>{const b=$("micb");if(b){b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Dinlemeyi bitir":"Konuşarak cevap ver")}};
 const NG="Mikrofon izni verilmedi. Program bir daha sormayacak; konuşmalı sorular yazılı sorulara dönüşüyor.";
-const ERRT={not_granted:NG,"not-allowed":NG,"service-not-allowed":"Bu tarayıcı konuşma tanımaya izin vermiyor.",dismissed:"İzin sorusu kapatıldı; mikrofona tekrar basabilirsiniz.",rate_limited:"Mikrofon şu anda meşgul; birkaç saniye sonra tekrar deneyin.",upstream_error:"Mikrofon ya da konuşma servisi çalışmadı; tekrar deneyin.","no-speech":"Ses duyulmadı. Mikrofona yakın konuşup tekrar deneyin.","audio-capture":"Mikrofon bulunamadı.",network:"Konuşma tanıma için internet bağlantısı gerekiyor.",unavailable:"Konuşarak cevap bu görünümde kullanılamıyor."};
+const ERRT={not_granted:NG,"not-allowed":NG,"service-not-allowed":"Bu tarayıcı konuşma tanımaya izin vermiyor.",dismissed:"İzin sorusu kapatıldı; mikrofona tekrar basabilirsiniz.",rate_limited:"Mikrofon şu anda meşgul; birkaç saniye sonra tekrar deneyin.",upstream_error:"Mikrofon ya da konuşma servisi çalışmadı; tekrar deneyin.","no-speech":"Ses duyulmadı. Mikrofona yakın konuşup tekrar deneyin.","audio-capture":"Mikrofon bulunamadı.","language-not-supported":"Bu tarayıcı Portekizce konuşma tanımayı desteklemiyor; Chrome veya Edge ile deneyin.",network:"Konuşma tanıma için internet bağlantısı gerekiyor.",unavailable:"Konuşarak cevap bu görünümde kullanılamıyor."};
 function micStart(ctx){if(mic.on){micStop();return}
- mic={on:true,txt:"",part:"",ctx,alts:[]};micBtn(true);micMsg("Mikrofon açılıyor…");$("mres").innerHTML="";micHeard();
+ try{syn&&syn.cancel()}catch(e){} /* hoparlördeki ses mikrofona karışmasın */
+ mic={on:true,txt:"",part:"",ctx,alts:[],seg:"",n:0,t0:Date.now()};micBtn(true);micMsg("Mikrofon açılıyor…");$("mres").innerHTML="";micHeard();
  mic.max=setTimeout(micStop,20000);
  if(DCT){DCT.start({language:SPLANG}).catch(e=>{const c=e&&e.code;clearTimeout(mic.max);mic.on=false;micBtn(false);
    if(c==="unavailable"&&SPLANG!=="pt"){SPLANG="pt";micMsg("Portekizce dinleme ayarlandı; mikrofona bir kez daha basın.");return}
@@ -1540,31 +1547,71 @@ function micStart(ctx){if(mic.on){micStop();return}
    if(c==="not_granted")micDenied();
    micMsg(ERRT[c]||"Mikrofon başlatılamadı; tekrar deneyin.")});return}
  if(INCL){mic.on=false;clearTimeout(mic.max);micBtn(false);micMsg("Mikrofon hazırlanıyor; bir saniye sonra tekrar basın.");return}
- try{const r=new NSR();r.lang="pt-PT";r.interimResults=true;r.maxAlternatives=4;r.continuous=false;mic.rec=r;
-  r.onstart=()=>micMsg("Dinliyorum… Konuşun.");
-  r.onresult=e=>{let f="",p="",alts=[];for(const res of e.results){if(res.isFinal){f+=res[0].transcript;for(const a of res)alts.push(a.transcript)}else p+=res[0].transcript}mic.txt=f;mic.part=p;if(alts.length)mic.alts=alts;micHeard()};
-  r.onerror=e=>{mic.err=e.error;if(e.error==="not-allowed"||e.error==="service-not-allowed"){srBad=true;if(e.error==="not-allowed")micDenied()}};
-  r.onend=()=>micDone(mic.err);r.start()}
+ try{micGo()}
  catch(e){mic.on=false;srBad=true;micBtn(false);micMsg(ERRT.unavailable)}}
-function micStop(){if(!mic.on)return;clearTimeout(mic.sil);if(DCT)DCT.stop().catch(()=>{});else if(mic.rec)try{mic.rec.stop()}catch(e){}}
+/* tarayıcının konuşma tanıması: bütün tahminler ve ara sonuçlar toplanır; cümle ortasında susulursa dinleme en çok iki kez sürdürülür */
+function micGo(){const r=new NSR(),seg=mic.seg;let sp=false,fin=false;r.lang="pt-PT";r.interimResults=true;r.maxAlternatives=8;r.continuous=false;mic.rec=r;mic.err=undefined;
+ const j=(a,b)=>(a+" "+b).replace(/\s+/g," ").trim();
+ r.onstart=()=>{if(mic.rec===r)micMsg(seg?"Devam edin; bitirdiyseniz mikrofona basın.":"Dinliyorum… Konuşun.")};
+ r.onspeechstart=()=>{sp=true;if(mic.on&&mic.rec===r)micMsg("Sizi duyuyorum…")};
+ r.onresult=e=>{if(!mic.on||mic.rec!==r)return;sp=true;let f=seg,p="";for(const res of e.results){const t=res[0].transcript;if(res.isFinal){for(const a of res)mic.alts.push(j(f,a.transcript));f=j(f,t)}else p=j(p,t)}
+  mic.txt=f;mic.part=p;if(mic.alts.length>40)mic.alts=mic.alts.slice(-40);micHeard();
+  const t=micTgt();clearTimeout(mic.sil);if(t&&pScore(t,[j(f,p)]).sc>=97)mic.sil=setTimeout(()=>{if(mic.on&&mic.rec===r){fin=true;micMsg("Anlaşıldı…");try{r.stop()}catch(x){}}},900)};
+ r.onerror=e=>{if(mic.rec!==r)return;mic.err=e.error;if(e.error==="not-allowed"||e.error==="service-not-allowed"){srBad=true;if(e.error==="not-allowed")micDenied()}};
+ r.onend=()=>{if(!mic.on||mic.rec!==r)return;const h=j(mic.txt,mic.part||""),t=micTgt();
+  if(t&&h&&h!==seg&&!mic.usr&&!mic.err&&!fin&&mic.n<2&&Date.now()-mic.t0<14000&&pWords(h).length<pWords(t).length&&pScore(t,[h,...mic.alts]).sc<PASS){mic.seg=h;mic.txt=h;mic.part="";mic.n++;try{micGo();return}catch(x){}}
+  micDone(mic.err)};
+ r.start();if(seg)setTimeout(()=>{if(mic.on&&mic.rec===r&&!sp)try{r.stop()}catch(x){}},3500)}
+function micStop(){if(!mic.on)return;mic.usr=true;clearTimeout(mic.sil);if(DCT)DCT.stop().catch(()=>{});else if(mic.rec)try{mic.rec.stop()}catch(e){}}
 function micKill(){if(!mic.on)return;mic.on=false;clearTimeout(mic.sil);clearTimeout(mic.max);if(DCT)DCT.stop().catch(()=>{});else if(mic.rec)try{mic.rec.abort()}catch(e){}}
 function micDone(reason){if(!mic.on)return;mic.on=false;clearTimeout(mic.sil);clearTimeout(mic.max);micBtn(false);
  const heard=(mic.txt+" "+(mic.part||"")).trim();
- if(!heard){micMsg(reason&&ERRT[reason]?ERRT[reason]:"Ses algılanamadı. Mikrofona basıp tekrar deneyin.");if(srBad&&!DCT)setTimeout(renderUnit,2500);return}
- micMsg("Değerlendiriliyor…");const H=[heard,...(mic.alts||[])];
+ if(!heard){const hb=$("mheard");if(hb){hb.className="mheard";hb.textContent=""}micMsg(reason&&ERRT[reason]?ERRT[reason]:"Ses algılanamadı. Mikrofona basıp tekrar deneyin.");if(srBad&&!DCT)setTimeout(renderUnit,2500);return}
+ micMsg("Değerlendiriliyor…");const hb=$("mheard");if(hb){hb.className="mheard";hb.textContent=""}const H=[...new Set([heard,...(mic.alts||[])])];
  if(mic.ctx==="x")exSpoken(H);else if(mic.ctx==="s")skSpoken(H)}
 /* telaffuz puanı */
 const PASS=65;
 const NU=["zero","um","dois","três","quatro","cinco","seis","sete","oito","nove","dez","onze","doze","treze","catorze","quinze","dezasseis","dezassete","dezoito","dezanove"],NT=["","","vinte","trinta","quarenta","cinquenta","sessenta","setenta","oitenta","noventa"];
-const numPT=n=>n<20?NU[n]:n<100?NT[Math.floor(n/10)]+(n%10?" e "+NU[n%10]:""):n===100?"cem":String(n);
-const pnrm=s=>String(s).replace(/\d+/g,d=>numPT(+d)).toLocaleLowerCase("pt").normalize("NFD").replace(/\p{M}/gu,"").replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
+const NH=["","cento","duzentos","trezentos","quatrocentos","quinhentos","seiscentos","setecentos","oitocentos","novecentos"];
+const numPT=n=>n<20?NU[n]:n<100?NT[Math.floor(n/10)]+(n%10?" e "+NU[n%10]:""):n===100?"cem":n<1000?NH[Math.floor(n/100)]+(n%100?" e "+numPT(n%100):""):n<1e6?(n<2000?"":numPT(Math.floor(n/1000))+" ")+"mil"+(n%1000?(n%1000<101||n%100===0?" e ":" ")+numPT(n%1000):""):String(n);
+/* tarayıcı sayıları, saatleri, parayı ve günleri rakamla yazabilir: "5,50 €", "10h30", "2ª feira" okunduğu gibi yazıya çevrilir */
+const pTxt=s=>String(s).toLocaleLowerCase("pt").replace(/([2-6])\s?\.?ª/g,(m,d)=>["segunda","terça","quarta","quinta","sexta"][d-2]).replace(/(\d)\.(?=\d{3}\b)/g,"$1")
+ .replace(/(\d+)[.,](\d{1,2})\s*(?:€|euros?)/g,(m,a,b)=>`${a} euros e ${b.length<2?b+"0":b}`).replace(/€\s*(\d+)/g,"$1 euros").replace(/€/g," euros ").replace(/%/g," por cento ").replace(/(\d{1,2})\s*[h:]\s*(\d{2})\b/g,(m,a,b)=>+b?`${a} e ${+b}`:a).replace(/(\d{1,2})\s*h\b/g,"$1")
+ .replace(/\d+/g,d=>` ${numPT(+d)} `);
+const pRaw=w=>w.normalize("NFD").replace(/\p{M}/gu,"");
+const pWords=s=>pTxt(s).split(/[^\p{L}\p{M}]+/u).filter(w=>w&&!/^(hum+|hã|ahn?)$/.test(w));
+/* Portekiz söylenişine göre kaba ses yazısı: aynı okunan farklı yazımlar (cem/sem, há/à, conselho/concelho) eşit sayılır */
+const phoC=new Map(),phoK=w=>{let k=phoC.get(w);if(k!==undefined)return k;
+ k=w.replace(/ç/g,"S").replace(/ão$|am$/,"AU").replace(/õe/g,"OI").normalize("NFD").replace(/\p{M}/gu,"").replace(/^h/,"").replace(/ch/g,"X").replace(/lh/g,"L").replace(/nh/g,"N").replace(/qu(?=[ei])/g,"k").replace(/gu(?=[ei])/g,"G").replace(/g(?=[ei])/g,"j").replace(/g/g,"G").replace(/sc(?=[ei])/g,"Xs").replace(/ss/g,"S").replace(/c(?=[ei])/g,"S").replace(/[cq]/g,"k")
+  .replace(/([aeiou])s(?=[aeiou])/g,"$1z").replace(/[sz](?=$|[ptkfSX])/g,"X").replace(/[sz](?=[bdGvmnlrj])/g,"j").replace(/x/g,"X").replace(/S/g,"s").replace(/m(?=$|[pb])/g,"n").replace(/rr/g,"R").replace(/^r/,"R").replace(/ou/g,"o").replace(/y/g,"i").replace(/^e(?=[^iu])/,"i").replace(/o$/,"u").replace(/oX$/,"uX").replace(/e$/,"").replace(/eX$/,"X").replace(/(.)\1/g,"$1");
+ phoC.set(w,k);return k};
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);
  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 const wsim=(a,b)=>1-lev(a,b)/Math.max(a.length,b.length,1);
-function pScore1(target,heard){const T=target.replace(/[.,!?¿¡]/g," ").split(/\s+/).filter(t=>pnrm(t)),H=pnrm(heard).split(" ").filter(Boolean),used=new Set();
- const words=T.map(t=>{const tn=pnrm(t).split(" ");let tot=0;for(const x of tn){let best=0,bi=-1;H.forEach((h,i)=>{if(used.has(i))return;const s=wsim(x,h);if(s>best){best=s;bi=i}});if(best>=.5)used.add(bi);tot+=best}return {w:t,s:tot/tn.length}});
- const extra=Math.max(0,H.length-used.size),base=words.reduce((a,x)=>a+x.s,0)/Math.max(1,words.length);
- return {sc:Math.round(base*words.length/(words.length+extra*.5)*100),words,heard}}
+/* iki kelimenin benzerliği: yazım ve ses yazısından iyi olanı; yalnız sondaki o/a farkı (obrigado/obrigada, falo/fala) ayrı bir kelimedir, tam doğru sayılmaz */
+let pLexS=null;const pLex=()=>{if(!pLexS){pLexS=new Set([...NU,...NT,...NH].filter(Boolean).map(pRaw));const ad=a=>(a||[]).forEach(w=>Array.isArray(w)&&typeof w[0]==="string"&&pWords(w[0]).forEach(x=>pLexS.add(pRaw(x))));
+  for(const u of U){ad(u.w);ad(u.p)}for(const k in F){ad(F[k].w);ad(F[k].p)}for(const l of LXL)ad(Array.isArray(l)?l:l.w);
+  "cão cães vaca faca rato gato beijo queijo porca porta caro carro missa mesa caça casa noite leite sal sol mal mel mil mar mãe mão pai pau pão bom bem cama lama fila vila filho milho velho olho alho bolo rolo bola sola cola mala sala fala bala tia dia pia via rua lua sua tua seis reis fato pato prato trato conta ponta monta tempo templo".split(" ").forEach(w=>pLexS.add(pRaw(w)))}return pLexS};
+const wScore=(a,b)=>{if(a===b)return 1;const x=pRaw(a),y=pRaw(b);if(x===y)return 1;const p=phoK(a),q=phoK(b);if(p&&p===q)return 1;
+ const s=Math.max(wsim(x,y),p&&q?wsim(p,q)*.95:0);return x.length>3&&x.length===y.length&&x.slice(0,-1)===y.slice(0,-1)&&/[oae]$/.test(x)&&/[oae]$/.test(y)?Math.min(s,.75):x===y+"s"||y===x+"s"?Math.max(s,.8):pLex().has(y)?Math.min(s,.45):s};
+const ARTS=new Set(["o","a","os","as","um","uma","e","de","do","da"]);
+/* kelimeler sırayla eşlenir; bitişik ya da ayrı yazılanlar (tele móvel, com licença) birleştirilerek de denenir */
+function pAlign(T,H){const n=T.length,m=H.length,D=Array.from({length:n+1},()=>new Float64Array(m+1)),B=Array.from({length:n+1},()=>new Array(m+1).fill(null));
+ for(let i=0;i<=n;i++)for(let k=0;k<=m;k++){if(!i&&!k)continue;let best=-1,bk=null;const go=(a,b,g,t)=>{if(a<0||b<0)return;const v=D[a][b]+g;if(v>best){best=v;bk=[a,b,t]}};
+  if(i&&k){const s=wScore(T[i-1],H[k-1]);if(s>=.5)go(i-1,k-1,s,[s])}
+  if(i&&k>1){const s=wScore(T[i-1],H[k-2]+H[k-1]);if(s>=.8)go(i-1,k-2,s+.001,[s])}
+  if(i>1&&k){const s=wScore(T[i-2]+T[i-1],H[k-1]);if(s>=.8)go(i-2,k-1,s*2,[s,s])}
+  if(i)go(i-1,k,0,[0]);if(k)go(i,k-1,-.0001,[]);D[i][k]=best;B[i][k]=bk}
+ const S=new Array(n).fill(0);let used=0,i=n,k=m;while(i||k){const [a,b,t]=B[i][k];t.forEach((s,z)=>S[a+z]=s);if(t.length&&t[0]>0)used+=k-b;i=a;k=b}
+ return {S,extra:m-used}}
+function pScore1(target,heard){const G=target.replace(/[.,!?¿¡]/g," ").split(/\s+/).filter(t=>pWords(t).length),T=[],own=[];G.forEach((g,i)=>pWords(g).forEach(w=>{T.push(w);own.push(i)}));
+ let best=null;const hs=[heard];if(/(^|\D)[12](\D|$)/.test(heard))hs.push(heard.replace(/(^|\D)1(?=\D|$)/g,"$1uma").replace(/(^|\D)2(?=[^\dª.]|$)/g,"$1duas"));
+ if(/\d\s*h(?!\s?\d)/i.test(heard))hs.push(heard.replace(/(\d)\s*h\b/gi,"$1 horas"));if(/\d\s*[h:]\s*30/i.test(heard))hs.push(heard.replace(/(\d)\s*[h:]\s*30/gi,"$1 e meia"));
+ for(const h of hs){const H=pWords(h),{S,extra}=pAlign(T,H),words=G.map((w,i)=>{const z=S.filter((x,k)=>own[k]===i);return {w,s:z.reduce((a,x)=>a+x,0)/z.length}}),all=T.every(w=>ARTS.has(w)),W=w=>!all&&ARTS.has(w)?.25:1,tw=T.reduce((a,w)=>a+W(w),0)||1,base=T.reduce((a,w,k)=>a+W(w)*S[k],0)/tw;
+  /* artikel puanı şişirmesin: asıl kelimeler de anlaşılmış olmalı (o gato yerine o rato doğru sayılmaz) */
+  const K=S.filter((x,k)=>all||!ARTS.has(T[k])),ok=K.length<2?K.every(x=>x>=.78):K.length<3?K.every(x=>x>=.7):K.filter(x=>x>=.7).length>=K.length*.75;
+  const sc=Math.round(base*tw/(tw+extra*.5)*100),r={sc:ok?sc:Math.min(sc,PASS-1),words,heard};if(!best||r.sc>best.sc)best=r}
+ return best}
 function pScore(target,hs){const ts=target.replace(/\([^)]*\)/g,"").split("/").map(s=>s.trim()).filter(Boolean).flatMap(t=>{const s=t.replace(/^(o|a|os|as|um|uma)\s+/i,"");return s!==t&&s?[t,s]:[t]});let best=null;
  for(const t of ts)for(const h of hs){const r=pScore1(t,h);if(!best||r.sc>best.sc)best=r}return best}
 function pResHTML(r,pt,pr,tries){const ok=r.sc>=PASS,bad=r.words.filter(x=>x.s<.8);
@@ -1573,6 +1620,7 @@ function pResHTML(r,pt,pr,tries){const ok=r.sc>=PASS,bad=r.words.filter(x=>x.s<.
  <div class="pw">${r.words.map(x=>`<span class="${x.s>=.8?"g":x.s>=.5?"m":"b"}">${esc(x.w)}</span>`).join("")}</div>
  <p class="foot" style="margin:0">Duyulan: “${esc(r.heard)}”</p>
  ${bad.length||!ok?`<div class="prt">${sb(pt)}<span>${bad.length?`Dikkat: <b>${bad.map(x=>esc(x.w)).join(", ")}</b>. `:""}${pr?`Okunuşu: <i>${esc(pr)}</i>. `:""}Dinleyin, ardından aynı ritimle tekrar edin.</span></div>`:""}
+ ${!ok&&tries===2?'<p class="foot" style="margin:8px 0 0">İpucu: mikrofonu ağzınıza 10–20 cm yaklaştırın, sessiz bir yerde ve acele etmeden konuşun.</p>':""}
  ${!ok&&tries<3?`<div class="row" style="justify-content:flex-start;margin:10px 0 0"><button class="btn" data-mskip="${mic.ctx}">Geç (yanlış sayılsın)</button></div>`:""}</div>`}
 const micLock=()=>{const b=$("micb");if(b)b.disabled=true;const n=document.querySelector(".nospk");if(n)n.hidden=true};
 function exSpoken(H){if(!ex||ex.ans)return;const q=ex.qs[ex.i],r=pScore(q.w.pt,H);q.na=(q.na||0)+1;const ok=r.sc>=PASS;

@@ -1,7 +1,7 @@
 {
-    "version":  "2026.12.16.0108",
+    "version":  "2026.12.16.2244",
     "file":  "index.html",
-    "sha256":  "e629ba90a5d69e52da66f5dbed8a177d7ba5a2c4a64fb12329705b09bdaecf6e",
-    "notes":  "Mini sahneler, Portekiz-Brezilya farki, cinsiyet renkleri, duzeltmeler",
+    "sha256":  "ec556f455167896bb813b6ce63f71764702bf4c5e47b14b097d6309f80f1ec0b",
+    "notes":  "Mikrofon daha iyi dinliyor ve daha dogru puanliyor",
     "date":  "2026-12-16"
 }
