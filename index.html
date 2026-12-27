@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1a44b8">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<meta name="app-version" content="2026.12.16.2244">
+<meta name="app-version" content="2026.12.28.0026">
 <title>Portekizce Yol Haritası</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -916,7 +916,15 @@ const pickV=()=>{let vs=[];try{vs=syn?syn.getVoices():[]}catch(e){}
  if(vi&&vs.length)vi.textContent=VO?`Sesli okuma: ${VO.name} (Portekiz, ${VO.lang}).`:VBR?"Bu tarayıcıda yalnızca Brezilya Portekizcesi sesi var. Yanlış aksan öğretmemek için kullanılmaz; hoparlör düğmesine basınca Portekiz sesini ekleme yardımı açılır.":"Bu cihazda Portekizce ses bulunamadı; hoparlör düğmesine basınca kurulum yardımı açılır.";
  return vs.length};
 const toast=h=>{const d=document.getElementById("toast");d.innerHTML=h+'<button class="btn" id="tclose">Tamam</button>';d.hidden=false;document.getElementById("tclose").focus()};
-const noVoice=by=>{if(!by)return;toast(`<b>${VBR?"Portekiz Portekizcesi sesi bulunamadı.":"Bu cihazda Portekizce ses yok."}</b><p>${VBR?"Bu tarayıcıda yalnızca Brezilya sesi var. Yanlış aksan öğretmemek için ses çalınmadı.":"Başka bir dilin sesiyle yanlış okumamak için ses çalınmadı."} Portekiz sesi için:</p><ul><li><b>Windows, en kolayı:</b> Sayfayı <b>Microsoft Edge</b> ile açın; Portekiz sesleri internet varken hazır gelir. Chrome'un hazır sesi Brezilya sesidir.</li><li><b>Windows, kalıcı:</b> Ayarlar → Saat ve dil → Konuşma → Ses ekle → <i>Português (Portugal)</i>, sonra tarayıcıyı yeniden açın.</li><li><b>Android:</b> Ayarlar → Metin okuma çıkışı → Google motoru → Ses verilerini yükle → Portekizce (Portekiz).</li><li><b>iPhone / Mac:</b> Ayarlar → Erişilebilirlik → Seslendirilen içerik → Sesler → Portekizce (Portekiz).</li></ul>`)};
+/* ses yardımı: önce kullanılan cihazın adımları. iPhone'da ses listesi tümüyle boşsa neden çoğunlukla Kilit Modu'dur (Safari sesi ve konuşma tanımayı kapatır) */
+const devK=()=>{const a=navigator.userAgent||"";return /iPhone|iPad|iPod/.test(a)||/Macintosh/.test(a)&&navigator.maxTouchPoints>1?"ios":/Android/.test(a)?"and":/Macintosh/.test(a)?"mac":"win"};
+const vHelp={ios:"<li><b>iPhone / iPad:</b> Ayarlar → Erişilebilirlik → Seslendirilen İçerik → Sesler → Portekizce (Portekiz). Sonra sayfayı kapatıp yeniden açın.</li>",
+ and:"<li><b>Android:</b> Ayarlar → Metin okuma çıkışı → Google motoru → Ses verilerini yükle → Portekizce (Portekiz).</li>",
+ win:"<li><b>Windows, en kolayı:</b> Sayfayı <b>Microsoft Edge</b> ile açın; Portekiz sesleri internet varken hazır gelir. Chrome'un hazır sesi Brezilya sesidir.</li><li><b>Windows, kalıcı:</b> Ayarlar → Saat ve dil → Konuşma → Ses ekle → <i>Português (Portugal)</i>, sonra tarayıcıyı yeniden açın.</li>",
+ mac:"<li><b>Mac:</b> Sistem Ayarları → Erişilebilirlik → Seslendirilen İçerik → Sistem sesi → Portekizce (Portekiz).</li>"};
+const noVoice=by=>{if(!by)return;const d=devK();let n=0;try{n=syn?syn.getVoices().length:0}catch(e){}
+ if(d==="ios"&&!n){toast(`<b>iPhone sesi bu sayfaya kapatmış.</b><p>Bunun en sık nedeni <b>Kilit Modu</b>'dur: açıkken Safari sesli okumayı ve mikrofonla cevabı engeller.</p><p><b>Kilit Modu açıksa</b>, yalnızca bu site için kapatabilirsiniz:</p><ul><li>Safari'de adres çubuğundaki sayfa menüsüne basın → <b>Web Sitesi Ayarları</b> → <b>Kilit Modu</b>'nu kapatın → sayfayı yenileyin.</li></ul><p>Bu, korumayı bu site için azaltır; istemezseniz sesi başka bir cihazda dinleyebilirsiniz.</p><p><b>Kilit Modu kapalıysa:</b></p><ul>${vHelp.ios}</ul>`);return}
+ toast(`<b>${VBR?"Portekiz Portekizcesi sesi bulunamadı.":"Bu cihazda Portekizce ses yok."}</b><p>${VBR?"Bu tarayıcıda yalnızca Brezilya sesi var. Yanlış aksan öğretmemek için ses çalınmadı.":"Başka bir dilin sesiyle yanlış okumamak için ses çalınmadı."} Portekiz sesi için:</p><ul>${vHelp[d]}</ul><details><summary>Başka cihazlar</summary><ul>${Object.keys(vHelp).filter(k=>k!==d).map(k=>vHelp[k]).join("")}</ul></details>`)};
 const say=async(t,by,rate,fail)=>{try{
  if(!syn)return noVoice(by);
  if(!VO)pickV();if(!VO){await new Promise(r=>{try{syn.addEventListener("voiceschanged",()=>r(),{once:true})}catch(e){}setTimeout(r,1500)});pickV()}

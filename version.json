@@ -1,7 +1,7 @@
 {
-    "version":  "2026.12.16.2244",
+    "version":  "2026.12.28.0026",
     "file":  "index.html",
-    "sha256":  "ec556f455167896bb813b6ce63f71764702bf4c5e47b14b097d6309f80f1ec0b",
-    "notes":  "Mikrofon daha iyi dinliyor ve daha dogru puanliyor",
-    "date":  "2026-12-16"
+    "sha256":  "286ec10c6c265396d139e0fe33e9f9f2243d6c91f95e5a13a53e08cca3f5e1c8",
+    "notes":  "Ses yardimi cihaza gore, iPhone Kilit Modu aciklamasi",
+    "date":  "2026-12-28"
 }
