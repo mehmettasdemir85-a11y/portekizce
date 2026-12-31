@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1a44b8">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<meta name="app-version" content="2026.12.30.2220">
+<meta name="app-version" content="2026.12.31.2338">
 <title>Portekizce Yol Haritası</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -645,7 +645,7 @@ button,.btn,.nav,.hc,.tile,.card{-webkit-user-select:none;user-select:none;-webk
   </div>
  </div></section>
 </main>
-<footer class="band"><div class="wrap foot"><span id="vinfo">Sesli okuma yalnızca Portekizce bir sesle yapılır.</span> İlerlemeniz bu tarayıcıda saklanır. <span id="appver"></span></div></footer>
+<footer class="band"><div class="wrap foot"><span id="vinfo">Sesli okuma yalnızca Portekizce bir sesle yapılır.</span> İlerlemeniz bu tarayıcıda saklanır. <span id="gcnot" hidden>Ziyaret sayısı GoatCounter ile çerez kullanmadan ölçülür; yazdıklarınız ve ilerlemeniz gönderilmez.</span> <span id="appver"></span></div></footer>
 <div id="toast" class="toast" role="dialog" aria-live="assertive" hidden></div>
 
 <script>
@@ -2416,6 +2416,8 @@ getS().then(s=>{if(!s)trMsg("Burada çeviri programın kendi sözlüğüyle yap�
 
 $("snd").innerHTML=S.map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}<br><span class="pt" style="font-weight:500">${esc(s[2])}</span></span><em>${esc(s[3])} ${sb(s[2])}</em></div>`).join("");
 renderPlan();
+/* ziyaret sayacı: yalnızca web sitesinde çalışır; engellenirse program etkilenmez */
+if(location.hostname==="mehmettasdemir85-a11y.github.io"&&!AUOFF)try{const s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.dataset.goatcounter="https://portekizceyolu.goatcounter.com/count";s.dataset.goatcounterSettings='{"path":"/portekizce/"}';document.head.appendChild(s);document.getElementById("gcnot").hidden=false}catch(e){}
 render();
 setView(location.hash.slice(1));$("nojs")?.remove();
 /* internet adresinden açıldıysa: çevrimdışı çalışma ve iPhone'da ana ekrana ekleme önerisi */

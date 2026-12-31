@@ -1,7 +1,7 @@
 {
-    "version":  "2026.12.30.2220",
+    "version":  "2026.12.31.2338",
     "file":  "index.html",
-    "sha256":  "20a4df6ca87f83f226f739321a8c638ebc246d61e3b126e540ed481c0ee6ad21",
-    "notes":  "Hazir Portekiz sesleri: iki ses arasindan secim",
-    "date":  "2026-12-30"
+    "sha256":  "cfcf9cdc068fcc0c076c179f59835ba1d0f977ec7c62f46d09470a417f84e042",
+    "notes":  "Anonim ziyaret sayaci",
+    "date":  "2026-12-31"
 }
