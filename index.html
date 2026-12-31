@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1a44b8">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<meta name="app-version" content="2026.12.28.0026">
+<meta name="app-version" content="2026.12.30.2220">
 <title>Portekizce Yol Haritası</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -305,6 +305,7 @@ form.pf{padding:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
 .toast p{margin:6px 0}
 .toast ul{margin:6px 0 12px;padding-left:20px}
 .toast li{margin-bottom:6px}
+.vcl{display:grid;gap:10px;margin:10px 0}.vcr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px}.vcr>span{flex:1 1 84px}.vcr small{display:block;color:var(--mute)}.vcr .btn{margin:0;padding-left:13px;padding-right:13px}
 @media(max-width:600px){table{font-size:14px}th,td{padding:7px 5px}.hidesm{display:none}td.pt{font-size:16px}.snd div{grid-template-columns:3.4em minmax(0,1fr)}.snd em{grid-column:2;text-align:left}}
 @media(prefers-reduced-motion:reduce){.tile svg{transition:none}}
 /* çalışma saatleri ve hatırlatıcı */
@@ -705,7 +706,7 @@ const MSC=[
 {y:"İş çıkışında",k:"Arkadaş",l:[[0,"Vamos tomar uma bica amanhã?","Yarın bir kahve içelim mi?"],[1,"Amanhã vou trabalhar. E no sábado?","Yarın çalışacağım. Cumartesi olur mu?"],[0,"No sábado está bem. Às três?","Cumartesi olur. Saat üçte mi?"],[1,"Combinado. Até sábado!","Anlaştık. Cumartesi görüşürüz!"]],q:["Ne zaman buluşuyorlar?","Cumartesi üçte","Yarın üçte","Pazar üçte"]}];
 let msS=null; /* açık sahne: ünite, şık sırası, verilen cevap, yazı gizli mi */
 const msHTML=u=>{const m=MSC[u];if(!m)return "";if(!msS||msS.u!==u)msS={u,o:shuf([1,2,3]),j:null,h:false};const dn=msS.j!==null;
- return `<div class="msc" id="msc"><h3>Mini sahne: ${esc(m.y)}</h3><p class="foot">Önce yalnızca dinleyip anlamayı deneyin, sonra yazıyı açın.</p><div class="row slr"><button class="btn" data-say="${esc(m.l.map(x=>gx(x[1])).join(" "))}">Baştan sona dinle</button><button class="btn slw" data-msh aria-pressed="${msS.h}">${msS.h?"Yazıyı göster":"Yazıyı gizle"}</button></div>
+ return `<div class="msc" id="msc"><h3>Mini sahne: ${esc(m.y)}</h3><p class="foot">Önce yalnızca dinleyip anlamayı deneyin, sonra yazıyı açın.</p><div class="row slr"><button class="btn" data-say="${esc(m.l.map(x=>gx(x[1])).join("\n"))}">Baştan sona dinle</button><button class="btn slw" data-msh aria-pressed="${msS.h}">${msS.h?"Yazıyı göster":"Yazıyı gizle"}</button></div>
  ${m.l.map(x=>`<div class="hks">${sb(gx(x[1]))}<div><small class="msn">${x[0]?"Siz":esc(m.k)}</small>${msS.h?'<p class="hkt">…</p>':`<p class="pt" lang="pt-PT">${esc(gx(x[1]))}</p><p class="hkt">${esc(x[2])}</p>`}</div></div>`).join("")}
  <div class="hkq"><p class="pt">${esc(m.q[0])}</p><div class="opts boxes">${msS.o.map(k=>`<button class="opt${dn?(k===1?" right":k===msS.j?" wrong":""):""}" data-msq="${k}" ${dn?"disabled":""}>${esc(m.q[k])}</button>`).join("")}</div>${dn?`<p class="foot" role="status">${msS.j===1?"Doğru!":"Yanlış. Doğrusu: "+esc(m.q[1])}</p><button class="btn" data-msre>Yeniden dene</button>`:""}</div></div>`};
 document.addEventListener("click",e=>{const t=e.target.closest("[data-msh],[data-msq],[data-msre]");if(!t||!msS)return;let f="[data-msre]";
@@ -789,7 +790,7 @@ const earOn=()=>ex&&ex.m==="ear"&&ex.i<ex.qs.length&&!!$("earp");
 function earPlay(slow){if(!earOn())return;const m=$("earm");if(m)m.textContent="";
  say(ex.qs[ex.i].w.pt,1,slow?.55:.85,()=>{const e=$("earm");if(e)e.textContent="Ses çalınamadı. İnternet bağlantınızı kontrol edip yeniden deneyin."})}
 const earWord=w=>`<b class="pt">${esc(w.pt)}</b>${w.pr?` <span class="cnt">${esc(w.pr)}</span>`:""} = ${esc(w.tr)}`;
-function renderEx(pn){if((st.em||"img")==="ear"&&!VO){pickV();if(!VO){pn.innerHTML=`<div class="seg xm" role="radiogroup" aria-label="Cevaplama yöntemi">${Object.keys(XM).map(k=>`<button class="segb" data-em="${k}" aria-pressed="${k==="ear"}">${XM[k]}</button>`).join("")}</div><div class="q" id="earno"><p class="ask">Bu alıştırma için Portekiz sesi gerekiyor</p><p>${VBR?"Bu cihazda yalnızca Brezilya Portekizcesi sesi bulundu. Yanlış aksan öğretmemek için kullanılmıyor.":"Bu cihazda henüz Portekizce ses bulunamadı."} Ses eklenene kadar diğer yöntemlerle çalışabilirsiniz.</p><div class="row" style="justify-content:flex-start"><button class="btn pri" id="earhelp">Ses nasıl eklenir?</button><button class="btn" id="earre">Yeniden kontrol et</button></div></div>`;return}}
+function renderEx(pn){if((st.em||"img")==="ear"&&!hasV()){pickV();if(!hasV()){pn.innerHTML=`<div class="seg xm" role="radiogroup" aria-label="Cevaplama yöntemi">${Object.keys(XM).map(k=>`<button class="segb" data-em="${k}" aria-pressed="${k==="ear"}">${XM[k]}</button>`).join("")}</div><div class="q" id="earno"><p class="ask">Bu alıştırma için Portekiz sesi gerekiyor</p><p>${VBR?"Bu cihazda yalnızca Brezilya Portekizcesi sesi bulundu. Yanlış aksan öğretmemek için kullanılmıyor.":"Bu cihazda henüz Portekizce ses bulunamadı."} Ses eklenene kadar diğer yöntemlerle çalışabilirsiniz.</p><div class="row" style="justify-content:flex-start"><button class="btn pri" id="earhelp">Ses nasıl eklenir?</button><button class="btn" id="earre">Yeniden kontrol et</button></div></div>`;return}}
  if(!ex||ex.all!==xAll||!xAll&&ex.u!==st.u||ex.m!==(st.em||"img"))newEx();
  const sel=`<div class="seg xm xs" role="radiogroup" aria-label="Kelimeler nereden gelsin"><button class="segb" data-xall="0" aria-pressed="${!xAll}">Bu ünite</button><button class="segb" data-xall="1" aria-pressed="${xAll}">Karışık tekrar</button></div>${xAll?`<p class="foot" style="margin:0 0 10px">Şimdiye kadar çalıştığınız bütün ünitelerden ve seviye kelimelerinden sorulur; zayıf kelimeler daha sık gelir.</p>`:""}<div class="seg xm" role="radiogroup" aria-label="Cevaplama yöntemi">${Object.keys(XM).map(k=>`<button class="segb" data-em="${k}" aria-pressed="${(st.em||"img")===k}">${XM[k]}</button>`).join("")}</div>`;
  if(ex.i>=ex.qs.length){const n=ex.qs.length;pn.innerHTML=`${sel}<div class="q"><p class="ask">${ex.sc} / ${n} doğru</p><p>${ex.sc===n?"Harika, bu kelimeleri öğrendiniz.":"Yanlış yaptığınız kelimeler zayıf olarak işaretlendi; günlük çalışmada daha sık gelecek."}</p>${ex.wr.length?`<div class="wl">${ex.wr.map(w=>`<div>${sb(w.pt)}<span><b class="pt">${esc(w.pt)}</b><small>${esc(w.tr)}</small></span><em>tekrar</em></div>`).join("")}</div>`:""}<div class="row" style="justify-content:flex-start"><button class="btn pri" id="xagain">Yeni alıştırma</button></div></div>`;return}
@@ -856,7 +857,7 @@ function bkClean(s){const O=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:{},N=
  const p=O(s.pr);if(S(p.ad)&&(W(F,p.alan)||p.alan==="mesleki"&&W(F,p.mes)))o.pr={ad:S(p.ad),yas:S(p.yas,3),cins:S(p.cins),egt:S(p.egt),alan:p.alan,mes:p.alan==="mesleki"?p.mes:"",sa:Array.isArray(p.sa)?p.sa.filter(R).slice(0,12):[]};
  const l=s.lv;if(l&&G(LV,l.c)&&G(U,l.start)&&D(l.d)){const n=N(l.n,1,100,1);o.lv={c:l.c,start:l.start,sc:N(l.sc,0,n),n,d:l.d,s:U.map((x,i)=>N((l.s||[])[i],0,9)),pass:(Array.isArray(l.pass)?l.pass:[]).filter(i=>Number.isInteger(i)&&U[i])}}
  if(s.xp&&typeof s.xp==="object")o.xp={l:N(s.xp.l,0,LV.length-1),r:N(s.xp.r,0,10),x:N(s.xp.x,0,100),tot:N(s.xp.tot,0,1e9)};
- if(D(s.ds))o.ds=s.ds;if(W(XM,s.em))o.em=s.em;if(s.dgT===0||s.dgT===1)o.dgT=s.dgT;return o}
+ if(D(s.ds))o.ds=s.ds;if(W(XM,s.em))o.em=s.em;if(s.dgT===0||s.dgT===1)o.dgT=s.dgT;if(/^[abd]$/.test(s.vc))o.vc=s.vc;return o}
 const BackupManager={
  /* yalnızca bu programın anahtarları; bellekteki son durum da dahil */
  collect(){save();const data={};
@@ -912,8 +913,7 @@ const pickV=()=>{let vs=[];try{vs=syn?syn.getVoices():[]}catch(e){}
  const sc=v=>(/natural|online|google/i.test(v.name)?2:0)+(v.localService?0:1);
  const best=a=>a.slice().sort((x,y)=>sc(y)-sc(x))[0];
  VO=best(pp)||null;
- const vi=document.getElementById("vinfo");
- if(vi&&vs.length)vi.textContent=VO?`Sesli okuma: ${VO.name} (Portekiz, ${VO.lang}).`:VBR?"Bu tarayıcıda yalnızca Brezilya Portekizcesi sesi var. Yanlış aksan öğretmemek için kullanılmaz; hoparlör düğmesine basınca Portekiz sesini ekleme yardımı açılır.":"Bu cihazda Portekizce ses bulunamadı; hoparlör düğmesine basınca kurulum yardımı açılır.";
+ vInfo();
  return vs.length};
 const toast=h=>{const d=document.getElementById("toast");d.innerHTML=h+'<button class="btn" id="tclose">Tamam</button>';d.hidden=false;document.getElementById("tclose").focus()};
 /* ses yardımı: önce kullanılan cihazın adımları. iPhone'da ses listesi tümüyle boşsa neden çoğunlukla Kilit Modu'dur (Safari sesi ve konuşma tanımayı kapatır) */
@@ -925,12 +925,64 @@ const vHelp={ios:"<li><b>iPhone / iPad:</b> Ayarlar → Erişilebilirlik → Ses
 const noVoice=by=>{if(!by)return;const d=devK();let n=0;try{n=syn?syn.getVoices().length:0}catch(e){}
  if(d==="ios"&&!n){toast(`<b>iPhone sesi bu sayfaya kapatmış.</b><p>Bunun en sık nedeni <b>Kilit Modu</b>'dur: açıkken Safari sesli okumayı ve mikrofonla cevabı engeller.</p><p><b>Kilit Modu açıksa</b>, yalnızca bu site için kapatabilirsiniz:</p><ul><li>Safari'de adres çubuğundaki sayfa menüsüne basın → <b>Web Sitesi Ayarları</b> → <b>Kilit Modu</b>'nu kapatın → sayfayı yenileyin.</li></ul><p>Bu, korumayı bu site için azaltır; istemezseniz sesi başka bir cihazda dinleyebilirsiniz.</p><p><b>Kilit Modu kapalıysa:</b></p><ul>${vHelp.ios}</ul>`);return}
  toast(`<b>${VBR?"Portekiz Portekizcesi sesi bulunamadı.":"Bu cihazda Portekizce ses yok."}</b><p>${VBR?"Bu tarayıcıda yalnızca Brezilya sesi var. Yanlış aksan öğretmemek için ses çalınmadı.":"Başka bir dilin sesiyle yanlış okumamak için ses çalınmadı."} Portekiz sesi için:</p><ul>${vHelp[d]}</ul><details><summary>Başka cihazlar</summary><ul>${Object.keys(vHelp).filter(k=>k!==d).map(k=>vHelp[k]).join("")}</ul></details>`)};
-const say=async(t,by,rate,fail)=>{try{
- if(!syn)return noVoice(by);
- if(!VO)pickV();if(!VO){await new Promise(r=>{try{syn.addEventListener("voiceschanged",()=>r(),{once:true})}catch(e){}setTimeout(r,1500)});pickV()}
- if(!VO)return noVoice(by);
- const u=new SpeechSynthesisUtterance(t.replace(/\.\.\./g,"").replace(/\s*\/\s*/g,", "));
- u.voice=VO;u.lang=VO.lang;u.rate=rate||(slow?.6:.85);if(fail)u.onerror=e=>{if(!/interrupted|canceled/.test(e&&e.error||""))fail()};syn.cancel();syn.speak(u)}catch(e){}};
+/* ---------- hazır ses dosyaları ----------
+   Sesler "ses/" klasöründeki büyük paketlerde durur; hoparlöre basılınca yalnızca o metnin parçası (Range isteği) indirilir.
+   ses/liste.json: k = metinlerin özetleri (10'ar harf), her ses için paket adları ve parça boyları. İki yapay ses: b (1. ses), a (2. ses); d = cihazın sesi. */
+const AUB=(/\.github\.io$/.test(location.hostname)||/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?"":"https://mehmettasdemir85-a11y.github.io/portekizce/")+"ses/";
+const AUOFF=!!(window.claude&&window.claude.use); /* Claude sayfası dış dosya yükleyemez */
+const auN=t=>t.replace(/\.\.\./g,"").replace(/\s*\/\s*/g,", ").replace(/\s+/g," ").trim();
+const auH=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const x=s.charCodeAt(i);a=Math.imul(a^x,2654435761);b=Math.imul(b^x,1597334677)}
+ a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36).padStart(11,"0").slice(-11)};
+let AUL=null,AUP=null,AUC=null;const AUM=new Map();
+const auCache=async()=>{if(AUC===null)try{AUC=window.caches?await caches.open("ptses-1"):false}catch(e){AUC=false}return AUC};
+const auMs=(p,ms)=>Promise.race([p,new Promise((r,x)=>setTimeout(()=>x(new Error("süre doldu")),ms))]);
+const auSet=o=>{const m=new Map(),V={};for(let i=0,n=0;i<o.k.length;i+=11,n++)m.set(o.k.slice(i,i+11),n);
+ for(const v of ["a","b"]){if(!o[v])continue;const P=o[v],at=[];let p=-1,off=0;for(let i=0;i<P.l.length;i++){if(p+1<P.p.length&&P.p[p+1][1]===i){p++;off=0}at.push([P.p[p][0],off,P.l[i]]);off+=P.l[i]}V[v]=at}
+ return {v:o.v,m,V}};
+const auList=()=>{if(AUL)return Promise.resolve(AUL);if(AUP)return AUP;return AUP=(async()=>{const C=await auCache(),u=AUB+"liste.json";
+ try{const r=await auMs(fetch(u,{cache:"no-cache"}),12000);if(!r.ok)throw 0;const x=await auMs(r.text(),20000);AUL=auSet(JSON.parse(x));if(C)C.put(u,new Response(x)).catch(()=>{})}
+ catch(e){try{const h=C&&await C.match(u);if(h)AUL=auSet(await h.json())}catch(x){}}AUP=null;return AUL})()};
+/* bir metnin ses parçası: bellekte, bu cihazda saklananlarda ya da internette */
+const auGet=async(v,t)=>{const L=await auList();if(!L)throw "net";const h=auH(auN(t)),n=L.m.get(h);if(n===undefined||!L.V[v]||!L.V[v][n])throw "yok";
+ const [f,o,l]=L.V[v][n],u=`${AUB}${v}/${h}?v=${L.v}`;if(AUM.has(u))return AUM.get(u);const C=await auCache();let b=null;
+ try{const m=C&&await C.match(u);if(m)b=await m.blob()}catch(e){}
+ if(!b){let r;try{r=await auMs(fetch(`${AUB}${f}?v=${L.v}`,{headers:{Range:`bytes=${o}-${o+l-1}`}}),15000)}catch(e){throw "net"}
+  if(r.status!==206){try{r.body&&r.body.cancel()}catch(e){}throw "net"}try{b=new Blob([await auMs(r.arrayBuffer(),15000)],{type:"audio/mpeg"})}catch(e){throw "net"}if(b.size!==l)throw "net";
+  if(C)C.put(u,new Response(b)).catch(()=>{})}
+ const s=URL.createObjectURL(b);AUM.set(u,s);if(AUM.size>150){const k=AUM.keys().next().value;URL.revokeObjectURL(AUM.get(k));AUM.delete(k)}return s};
+let AE=null,sayN=0;
+/* iPhone sesi yalnızca dokunuşla başlatır: ilk dokunuşta aynı oynatıcı boş bir sesle açılır */
+const auEl=()=>{if(!AE){AE=new Audio();AE.preload="auto"}return AE};
+const auUn=()=>{for(const k of ["pointerup","touchend","keydown"])removeEventListener(k,auUn,true);if(AUOFF)return;try{const a=auEl();if(!a.src){a.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";const p=a.play();p&&p.catch(()=>{})}}catch(e){}};
+for(const k of ["pointerup","touchend","keydown"])addEventListener(k,auUn,true);
+const hush=()=>{sayN++;try{AE&&AE.pause()}catch(e){}try{syn&&syn.cancel()}catch(e){}};
+/* sonuç: "" çaldı ya da yenisi başladı, "net" internet yok, "yok" bu metnin hazır sesi yok */
+const auPlay=async(ts,v,rate,my)=>{const g=ts.map(()=>null),get=i=>i<ts.length?g[i]||(g[i]=auGet(v,ts[i]),g[i].catch(()=>{}),g[i]):null;
+ for(let i=0;i<ts.length;i++){let s;try{s=await get(i)}catch(e){return my!==sayN?"":e==="yok"?"yok":"net"}if(my!==sayN)return "";get(i+1);
+  const a=auEl(),r=await new Promise(ok=>{const end=x=>{clearInterval(w);a.onended=a.onerror=null;ok(x)},w=setInterval(()=>{if(my!==sayN)end("")},120);a.onended=()=>end(1);a.onerror=()=>end("net");
+   a.src=s;a.defaultPlaybackRate=a.playbackRate=rate;try{a.preservesPitch=a.webkitPreservesPitch=true}catch(e){}const p=a.play();p&&p.catch(e=>end(e&&e.name==="NotAllowedError"?"":e&&e.name==="AbortError"?"":"net"))});
+  if(r!==1)return r}return ""};
+const VCN={b:"1. ses",a:"2. ses",d:"Cihazımın sesi"};
+const vcOf=()=>AUOFF?"d":st.vc==="d"&&!VO?"b":st.vc||"b";
+const hasV=()=>vcOf()!=="d"||!!VO;
+const vInfo=()=>{const e=document.getElementById("vinfo");if(!e)return;let v="d";try{v=vcOf()}catch(x){}
+ e.innerHTML=`Sesli okuma: ${v!=="d"?esc(VCN[v])+" (Portekiz Portekizcesi, yapay ses; internet gerekir).":VO?esc(VO.name)+" (Portekiz).":"bu cihazda Portekiz sesi bulunamadı."}${AUOFF?"":' <button class="linkb" data-vco>Sesi değiştir</button>'}`};
+/* ses seçimi: iki hazır ses ve cihazın sesi dinlenip seçilir */
+let vcT="",vcSeen=false;
+const VCX="Vamos tomar uma bica amanhã?";
+const vcUI=t=>{vcSeen=true;vcT=t||VCX;pickV();const cur=st.vc||"";
+ toast(`<b>Hangi sesle dinlemek istersiniz?</b><p>Hepsini dinleyin, beğendiğinizi seçin. Sonradan sayfanın altındaki “Sesi değiştir” düğmesiyle değiştirebilirsiniz.</p><p class="pt" lang="pt-PT" id="vct">${esc(vcT.split("\n")[0])}</p><div class="vcl">${["b","a","d"].map(k=>`<div class="vcr"><span><b>${VCN[k]}</b><small>${k==="d"?VO?esc(VO.name):"Bu cihazda Portekiz sesi yok":"Hazır yapay ses"}</small></span>${k==="d"&&!VO?'<button class="btn" data-vch>Nasıl eklenir?</button>':`<button class="btn" data-vcp="${k}">Dinle</button><button class="btn pri" data-vcs="${k}" aria-pressed="${cur===k}">${cur===k?"Seçili ✓":"Bunu seç"}</button>`}</div>`).join("")}</div><p class="foot" id="vcm" role="status"></p>`)};
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-vco],[data-vcp],[data-vcs],[data-vch]");if(!t)return;
+ if(t.dataset.vco!==undefined){vcUI();return}if(t.dataset.vch!==undefined){noVoice(1);return}
+ if(t.dataset.vcs){st.vc=t.dataset.vcs;save();vInfo();document.getElementById("toast").hidden=true;hush();if($("earno"))renderUnit();return}
+ const m=$("vcm");if(m)m.textContent="";let r=await say(vcT.split("\n")[0],0,0,0,t.dataset.vcp);if(r==="yok"&&vcT!==VCX){vcT=VCX;if($("vct"))$("vct").textContent=VCX;r=await say(VCX,0,0,0,t.dataset.vcp)}if(m)m.textContent=r==="net"?"Ses indirilemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.":r==="yok"?"Bu metnin hazır sesi yok.":""});
+const say=async(t,by,rate,fail,vc)=>{hush();const my=sayN,R=rate||(slow?.6:.85),ts=String(t).split("\n").map(x=>x.trim()).filter(Boolean);if(!ts.length)return "";
+ if(by&&!vc&&!st.vc&&!vcSeen&&!AUOFF)vcUI(ts[0]);
+ const v=vc||vcOf();let r="yok";if(v!=="d"){r=await auPlay(ts,v,R/.85,my);if(!r||my!==sayN)return "";if(vc)return r}
+ try{if(syn&&!VO)pickV();if(syn&&!VO&&(AUOFF||v==="d")){await new Promise(r=>{try{syn.addEventListener("voiceschanged",()=>r(),{once:true})}catch(e){}setTimeout(r,1500)});pickV();if(my!==sayN)return ""}
+  if(!syn||!VO){if(fail)fail();if(v==="d")noVoice(by);else if(by)toast(r==="net"?"<b>Ses indirilemedi.</b><p>İnternet bağlantınızı kontrol edip yeniden deneyin.</p>":`<b>Bu metnin hazır sesi yok.</b><p>Programdaki kelime ve cümlelerin sesi hazırdır; sizin yazdığınız metinler ise ancak cihazınızda Portekiz sesi varsa okunur.</p><ul>${vHelp[devK()]}</ul>`);return r}
+  const u=new SpeechSynthesisUtterance(ts.map(auN).join(" "));
+  u.voice=VO;u.lang=VO.lang;u.rate=R;if(fail)u.onerror=e=>{if(!/interrupted|canceled/.test(e&&e.error||""))fail()};syn.speak(u)}catch(e){}return ""};
 const sb=t=>`<button class="say" data-say="${esc(t)}" aria-label="Portekizce dinle: ${esc(t)}">${spk}</button>`;
 const prog=i=>{const n=U[i].w.length;let k=0;for(let j=0;j<n;j++)if(st.k[i+"-"+j])k++;const q=(st.b[i]||0)/6;const p=Math.min(1,(k/n)*.75+q*.25);return st.lv&&st.lv.pass&&st.lv.pass.includes(i)?Math.max(p,.5):p};
 
@@ -1317,7 +1369,7 @@ document.addEventListener("click",e=>{
  if(t.dataset.xall){xAll=t.dataset.xall==="1";ex=null;renderUnit();earPlay();return}
  if(t.dataset.em){st.em=t.dataset.em;ex=null;save();renderUnit();earPlay();return}
  if(t.id==="earp"||t.id==="ears"){earPlay(t.id==="ears");return}
- if(t.id==="earhelp"){pickV();VO?renderUnit():noVoice(1);return}
+ if(t.id==="earhelp"){pickV();hasV()?renderUnit():noVoice(1);return}
  if(t.id==="earre"){pickV();renderUnit();if($("earno"))t.isConnected||$("earre").focus();return}
  if(t.dataset.xo!==undefined&&ex&&!ex.ans){const q=ex.qs[ex.i],j=+t.dataset.xo,ok=j===q.c,bs=$("panel").querySelectorAll("[data-xo]");ex.j=j;
   bs[q.c].classList.add("right");if(!ok)t.classList.add("wrong");bs.forEach((b,k)=>{b.disabled=true;const s=b.querySelector("small");if(s)s.textContent=q.tq?q.o[k].pt:q.o[k].tr});exAnswer(ok);return}
@@ -1359,6 +1411,7 @@ document.addEventListener("keydown",e=>{
  if(e.key==="ArrowRight"){fc.i++;fc.f=false;renderUnit()}else if(e.key==="ArrowLeft"){fc.i--;fc.f=false;renderUnit()}
 });
 try{if(syn){syn.addEventListener("voiceschanged",()=>{pickV();if(VO&&$("earno"))renderUnit()});pickV()}}catch(e){}
+vInfo();
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("toast").hidden=true});
 /* rakam tuşu ekrandaki sorunun şıkkını seçer, Enter sonraki soruya geçer; yazı alanında ve açık pencerede çalışmaz */
 const kbNext="#xnext,#qnext,#lnext,#plnext,#gmnx,#brnx,#dgnext,.q #cyes,.q #cno";
@@ -1546,7 +1599,7 @@ const micBtn=on=>{const b=$("micb");if(b){b.setAttribute("aria-pressed",on);b.se
 const NG="Mikrofon izni verilmedi. Program bir daha sormayacak; konuşmalı sorular yazılı sorulara dönüşüyor.";
 const ERRT={not_granted:NG,"not-allowed":NG,"service-not-allowed":"Bu tarayıcı konuşma tanımaya izin vermiyor.",dismissed:"İzin sorusu kapatıldı; mikrofona tekrar basabilirsiniz.",rate_limited:"Mikrofon şu anda meşgul; birkaç saniye sonra tekrar deneyin.",upstream_error:"Mikrofon ya da konuşma servisi çalışmadı; tekrar deneyin.","no-speech":"Ses duyulmadı. Mikrofona yakın konuşup tekrar deneyin.","audio-capture":"Mikrofon bulunamadı.","language-not-supported":"Bu tarayıcı Portekizce konuşma tanımayı desteklemiyor; Chrome veya Edge ile deneyin.",network:"Konuşma tanıma için internet bağlantısı gerekiyor.",unavailable:"Konuşarak cevap bu görünümde kullanılamıyor."};
 function micStart(ctx){if(mic.on){micStop();return}
- try{syn&&syn.cancel()}catch(e){} /* hoparlördeki ses mikrofona karışmasın */
+ hush(); /* hoparlördeki ses mikrofona karışmasın */
  mic={on:true,txt:"",part:"",ctx,alts:[],seg:"",n:0,t0:Date.now()};micBtn(true);micMsg("Mikrofon açılıyor…");$("mres").innerHTML="";micHeard();
  mic.max=setTimeout(micStop,20000);
  if(DCT){DCT.start({language:SPLANG}).catch(e=>{const c=e&&e.code;clearTimeout(mic.max);mic.on=false;micBtn(false);

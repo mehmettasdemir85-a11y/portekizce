@@ -1,0 +1,3 @@
+Bu klasordeki kayitlar yapay sesle uretilmistir (Portekiz Portekizcesi, pt-PT).
+b*.mp3 (1. ses): kokoro_tts_eu_pt modeli, Apache-2.0 lisansi.
+a*.mp3 (2. ses): Piper / tugao (pt_PT) modeli; veri CC0, model deposu MIT lisansi.
